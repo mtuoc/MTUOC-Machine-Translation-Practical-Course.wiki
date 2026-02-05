@@ -2,7 +2,7 @@
 
 A Virtual Environment is an isolated workspace for a Python project. It allows you to install specific versions of libraries (dependencies) for a particular project without affecting the global Python installation of your operating system.
 
-#Why should you use one?
+##Why should you use one?
 
 When working with Machine Translation, you might need different versions of libraries like OpenNMT, transformers, or flask for different projects.
 
@@ -11,7 +11,7 @@ When working with Machine Translation, you might need different versions of libr
 
 Reproducibility: Makes it easier to share your project requirements with others (e.g., via a `requirements.txt` file).
 
-### Working with venv in Linux
+## Working with venv in Linux
 
 Follow these steps to manage your environments via the Terminal.
 
