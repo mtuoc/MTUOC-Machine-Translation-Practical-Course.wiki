@@ -43,106 +43,106 @@ Firstly, we must state the **model**. The NLLB model is distributed in several s
 
 You can also set a local path (both full or relative) to an already downloaded model or a fine-tuned one.
 
-The source language code (**scr_lang**) and target language code (**tgt_lang**) should be set, following the available languages and codes on Annex 1.
+The source language code (**scr_lang**) and target language code (**tgt_lang**) should be set, following the available languages and codes on Appendix 1.
 
 
-## Annex 1. Available languages and codes
+## Appendix 1. Available languages and codes
 
-| Language | Code |
+| Language Name | NLLB-200 Code |
 | :--- | :--- |
 | Adamawa Fulfulde | fub_Latn |
-| Adamorobe | adr_Latn |
+| Adamorobe Sign Language | adr_Latn |
 | Adangme | ada_Latn |
 | Adhola | adh_Latn |
 | Aekyom | aqy_Latn |
-| Africàans | afr_Latn |
+| Afrikaans | afr_Latn |
 | Aghem | agq_Latn |
 | Akan | aka_Latn |
 | Akebu | keu_Latn |
 | Akoose | bss_Latn |
 | Alabama | aao_Latn |
-| Alemany | deu_Latn |
-| Amhàric | amh_Ethi |
-| Anglès | eng_Latn |
+| German | deu_Latn |
+| Amharic | amh_Ethi |
+| English | eng_Latn |
 | Apurinã | apu_Latn |
-| Àrab Estàndard Modern | arb_Arab |
-| Àrab Algerià | arq_Arab |
-| Àrab Marroquí | ary_Arab |
-| Àrab Tunisià | aeb_Arab |
-| Àrab de l'Iraq | acm_Arab |
-| Àrab del Llevant (Nord) | apc_Arab |
-| Àrab Egipci | arz_Arab |
-| Àrab Sudà | apd_Arab |
+| Modern Standard Arabic | arb_Arab |
+| Algerian Arabic | arq_Arab |
+| Moroccan Arabic | ary_Arab |
+| Tunisian Arabic | aeb_Arab |
+| Mesopotamian Arabic | acm_Arab |
+| North Levantine Arabic | apc_Arab |
+| Egyptian Arabic | arz_Arab |
+| Sudanese Arabic | apd_Arab |
 | Are | maew_Latn |
-| Ashaninka | cjo_Latn |
+| Asháninka | cjo_Latn |
 | Asu | asa_Latn |
 | Asua | sj_Latn |
-| Asturià | ast_Latn |
+| Asturian | ast_Latn |
 | Avar | ava_Cyrl |
 | Aymara | ayr_Latn |
-| Azerbaidjanès (Nord) | azj_Latn |
-| Azerbaidjanès (Sud) | azb_Arab |
+| North Azerbaijani | azj_Latn |
+| South Azerbaijani | azb_Arab |
 | Bafanji | bfj_Latn |
-| Bamanankan | bam_Latn |
+| Bambara | bam_Latn |
 | Banjarese | bjn_Latn |
 | Basaa | bas_Latn |
-| Basc | eus_Latn |
+| Basque | eus_Latn |
 | Bats | bbl_Latn |
-| Bavarès | bar_Latn |
+| Bavarian | bar_Latn |
 | Beja | bej_Latn |
 | Bemba | bem_Latn |
-| Bengalí | ben_Beng |
+| Bengali | ben_Beng |
 | Bhili | bhb_Deva |
-| Bielorús | bel_Cyrl |
+| Belarusian | bel_Cyrl |
 | Bikol | bik_Latn |
-| Birmanès | mya_Mymr |
+| Burmese | mya_Mymr |
 | Boko | bqc_Latn |
-| Búlgar | bul_Cyrl |
-| Cabilenc | kab_Latn |
-| **Català** | **cat_Latn** |
-| Cebuà | ceb_Latn |
+| Bulgarian | bul_Cyrl |
+| Kabyle | kab_Latn |
+| **Catalan** | **cat_Latn** |
+| Cebuano | ceb_Latn |
 | Chechen | che_Cyrl |
-| Coreà | kor_Latn |
-| Croat | hrv_Latn |
-| Danès | dan_Latn |
+| Korean | kor_Latn |
+| Croatian | hrv_Latn |
+| Danish | dan_Latn |
 | Dari | prs_Arab |
-| Dioula | dyu_Latn |
-| Dinka (Sud-oest) | dik_Latn |
+| Dyula | dyu_Latn |
+| Southwestern Dinka | dik_Latn |
 | Edo | bin_Latn |
-| Estonià | est_Latn |
+| Estonian | est_Latn |
 | Ewondo | ewo_Latn |
-| Farsi / Persa (Oest) | pes_Arab |
-| Fijià | fij_Latn |
-| Filipí (Tagalog) | tgl_Latn |
-| Finès | fin_Latn |
+| Western Persian | pes_Arab |
+| Fijian | fij_Latn |
+| Tagalog | tgl_Latn |
+| Finnish | fin_Latn |
 | Fon | fon_Latn |
-| Francès | fra_Latn |
-| Friülà | fur_Latn |
+| French | fra_Latn |
+| Friulian | fur_Latn |
 | Ga | gaa_Latn |
-| Gallec | glg_Latn |
-| Georgià | kat_Geor |
-| Gilbertes | gil_Latn |
-| Grec | ell_Grek |
+| Galician | glg_Latn |
+| Georgian | kat_Geor |
+| Gilbertese | gil_Latn |
+| Greek | ell_Grek |
 | Guaraní | grn_Latn |
 | Gujarati | guj_Gujr |
-| Haitenc | hat_Latn |
-| Haussa | hau_Latn |
-| Hebreu | heb_Hebr |
+| Haitian Creole | hat_Latn |
+| Hausa | hau_Latn |
+| Hebrew | heb_Hebr |
 | Hindi | hin_Deva |
-| Hongarès | hun_Latn |
+| Hungarian | hun_Latn |
 | Igbo | ibo_Latn |
-| Ilocà | ilo_Latn |
-| Indonesi | ind_Latn |
-| Irlandès | gle_Latn |
-| Islàndès | isl_Latn |
-| Italià | ita_Latn |
-| Japonès | jpn_Jpan |
-| Javanès | jav_Latn |
+| Ilocano | ilo_Latn |
+| Indonesian | ind_Latn |
+| Irish | gle_Latn |
+| Icelandic | isl_Latn |
+| Italian | ita_Latn |
+| Japanese | jpn_Jpan |
+| Javanese | jav_Latn |
 | Karakalpak | kaa_Latn |
 | Kanuri | krc_Latn |
 | Kazan Tatar | stat_Cyrl |
 | Kaqchikel | cak_Latn |
-| Kashmiri (Àrab) | kas_Arab |
+| Kashmiri (Arabic) | kas_Arab |
 | Kashmiri (Devanagari) | kas_Deva |
 | Kazakh | kaz_Latn |
 | Khmer | khm_Khmer |
@@ -150,91 +150,90 @@ The source language code (**scr_lang**) and target language code (**tgt_lang**) 
 | Kituba | ktu_Latn |
 | Kimbundu | kmb_Latn |
 | Kinyarwanda | kin_Latn |
-| Kirguís | kir_Cyrl |
+| Kyrgyz | kir_Cyrl |
 | Komi | kpv_Cyrl |
 | Konkani | knn_Deva |
 | Konzo | kng_Latn |
 | Krio | kri_Latn |
-| Kurdi (Kurmanji) | kmr_Latn |
-| Kurdi (Sorani) | ckb_Arab |
+| Kurdish (Kurmanji) | kmr_Latn |
+| Kurdish (Sorani) | ckb_Arab |
 | Ladino | lad_Latn |
 | Lao | lao_Laoo |
-| Letó | lav_Latn |
+| Latvian | lav_Latn |
 | Lingala | lin_Latn |
-| Lituà | lit_Latn |
-| Lombardo | lmo_Latn |
-| Luganda | lug_Latn |
+| Lithuanian | lit_Latn |
+| Lombard | lmo_Latn |
+| Ganda | lug_Latn |
 | Luyia | luy_Latn |
-| Macedoni | mkd_Cyrl |
+| Macedonian | mkd_Cyrl |
 | Maithili | mai_Deva |
-| Malai (Escriptura Llatina) | zsm_Latn |
+| Malay (Latin) | zsm_Latn |
 | Malayalam | mal_Mlym |
-| Maltès | mlt_Latn |
+| Maltese | mlt_Latn |
 | Marathi | mar_Deva |
 | Maori | mri_Latn |
-| Meithei | mni_Beng |
-| Minangkabau (Jawi) | min_Arab |
-| Minangkabau (Llatí) | min_Latn |
+| Meitei | mni_Beng |
+| Minangkabau (Arabic) | min_Arab |
+| Minangkabau (Latin) | min_Latn |
 | Mongi | mon_Cyrl |
-| Neerlandès / Holandès | nld_Latn |
-| Nepalès | nep_Deva |
-| Noruec Bokmål | nob_Latn |
-| Noruec Nynorsk | nno_Latn |
+| Dutch | nld_Latn |
+| Nepali | nep_Deva |
+| Norwegian Bokmål | nob_Latn |
+| Norwegian Nynorsk | nno_Latn |
 | Nuer | nus_Latn |
-| Oriya | ory_Orya |
+| Odia | ory_Orya |
 | Oromo | orm_Latn |
-| Papiament | pap_Latn |
-| Pastu | pbt_Arab |
-| Polonès | pol_Latn |
-| Portuguès | por_Latn |
+| Papiamento | pap_Latn |
+| Pashto | pbt_Arab |
+| Polish | pol_Latn |
+| Portuguese | por_Latn |
 | Punjabi (Gurmukhi) | pan_Guru |
-| Quítxua | quy_Latn |
-| Romanès | ron_Latn |
-| Romanx | roh_Latn |
+| Quechua | quy_Latn |
+| Romanian | ron_Latn |
+| Romansh | roh_Latn |
 | Rundi | run_Latn |
-| Rus | rus_Cyrl |
-| Samoà | smo_Latn |
+| Russian | rus_Cyrl |
+| Samoan | smo_Latn |
 | Sango | sag_Latn |
 | Santali | sat_Olck |
-| Serbi | srp_Cyrl |
+| Serbian | srp_Cyrl |
 | Shan | shn_Mymr |
 | Shona | sna_Latn |
-| Sicilià | scn_Latn |
-| Silesià | szl_Latn |
-| Somalí | som_Latn |
-| Sòrab (Alt) | hsb_Latn |
-| Sòrab (Baix) | dsb_Latn |
-| Sotho (Sud) | sot_Latn |
-| **Castellà / Espanyol** | **spa_Latn** |
-| Sundanès | sun_Latn |
-| Suec | swe_Latn |
+| Sicilian | scn_Latn |
+| Silesian | szl_Latn |
+| Somali | som_Latn |
+| Upper Sorbian | hsb_Latn |
+| Lower Sorbian | dsb_Latn |
+| Southern Sotho | sot_Latn |
+| **Spanish** | **spa_Latn** |
+| Sundanese | sun_Latn |
+| Swedish | swe_Latn |
 | Swahili | swh_Latn |
-| Tàmil | tam_Taml |
-| Tailandès | tha_Thai |
+| Tamil | tam_Taml |
+| Thai | tha_Thai |
 | Telugu | tel_Telu |
 | Tetum | tet_Latn |
-| Tibet | bod_Tibt |
+| Tibetan | bod_Tibt |
 | Tigrinya | tir_Ethi |
 | Tok Pisin | tpi_Latn |
 | Tonga | tog_Latn |
 | Tswana | tsn_Latn |
 | Tumbuka | tum_Latn |
-| Turc | tur_Latn |
-| Turcman | tuk_Latn |
-| Txecc | ces_Latn |
+| Turkish | tur_Latn |
+| Turkmen | tuk_Latn |
+| Czech | ces_Latn |
 | Twi | twi_Latn |
-| Ucraïnès | ukr_Cyrl |
-| Uigur | uig_Arab |
+| Ukrainian | ukr_Cyrl |
+| Uyghur | uig_Arab |
 | Urdu | urd_Arab |
 | Uzbek | uzn_Latn |
 | Venda | ven_Latn |
-| Vietnamita | vie_Latn |
+| Vietnamese | vie_Latn |
 | Waray | war_Latn |
 | Wolof | wol_Latn |
 | Xhosa | xho_Latn |
-| Xinès (Simplificat) | zho_Hans |
-| Xinès (Tradicional) | zho_Hant |
+| Chinese (Simplified) | zho_Hans |
+| Chinese (Traditional) | zho_Hant |
 | Yiddish | ydd_Hebr |
 | Yoruba | yor_Latn |
 | Zulu | zul_Latn |
-
