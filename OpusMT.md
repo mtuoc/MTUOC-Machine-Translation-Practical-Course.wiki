@@ -20,7 +20,7 @@ Official Model Registry: [Opus-MT Trained Models on GitHub](https://github.com/H
 
 To start the MTUOC-server using a model from OpusMT we need to configure 2 files:
 
-**config-server.yaml***
+**config-server.yaml**
 
 We simply need to set the **MTEngine** field to **OpusMT**
 
