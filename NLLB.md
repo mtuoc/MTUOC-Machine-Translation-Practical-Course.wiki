@@ -45,6 +45,11 @@ You can also set a local path (both full or relative) to an already downloaded m
 
 The source language code (**scr_lang**) and target language code (**tgt_lang**) should be set, following the available languages and codes on Appendix 1.
 
+In the field **device** we should set whether we want to use the **cpu** or **gpu**.
+
+The parameters **beam_search** and **num_hypotheses** are related to the number of translation candidates the model will provide for each source sentence.
+
+
 
 ## Appendix 1. Available languages and codes
 
