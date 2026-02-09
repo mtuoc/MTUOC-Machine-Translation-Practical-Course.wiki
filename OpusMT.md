@@ -25,7 +25,7 @@ To start the MTUOC-server using a model from OpusMT we need to configure 2 files
 We simply need to set the **MTEngine** field to **OpusMT**
 
 ```
-MTengine: NLLB
+MTengine: OpusMT
 ...
 ```
 
