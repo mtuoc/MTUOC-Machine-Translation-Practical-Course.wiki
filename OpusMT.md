@@ -39,4 +39,6 @@ OpusMT:
   multilingual_prefix: ""
 ```
 
-In **model_path** we need to state the model we want to use. You can see the full list of models [here](https://huggingface.co/models?sort=downloads&search=Helsinki). Most of the models are bilingual, that is, they can translate from one source language to one target language. For bilingual models we state **multilingual_prefix: ""**, that is, no multilingual prefix. In OpusMT, however, some models are multilingual, meaning that they can translate from and to several languages. In this case we use the **multilingual_prefix**  in the form of **>>id<<** (where id is a valid target language ID of the model.) For example, **>>ca<<** to translate to Catalana.  
+In **model_path** we need to state the model we want to use. You can see the full list of models [here](https://huggingface.co/models?sort=downloads&search=Helsinki). Most of the models are bilingual, that is, they can translate from one source language to one target language. For bilingual models we state **multilingual_prefix: ""**, that is, no multilingual prefix. In OpusMT, however, some models are multilingual, meaning that they can translate from and to several languages. In this case we use the **multilingual_prefix**  in the form of **>>id<<** (where id is a valid target language ID of the model.) For example, **>>ca<<** to translate to Catalan.
+
+The parameters **beam_search** and **num_hypotheses** are related to the number of translation candidates the model will provide for each source sentence.
