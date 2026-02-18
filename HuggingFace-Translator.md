@@ -64,6 +64,22 @@ The parameter **device_map** leverages the accelerate library to intelligently o
 
 **temperature** This parameter modulates the "creativity" of the output by scaling the logits. A value of 0.7 is considered a balanced middle ground: it flattens the distribution enough to avoid robotic phrasing but keeps it focused enough to ensure the translation remains accurate and contextually relevant.
 
+**Low Temperature (0.1 – 0.4): Deterministic and Precise ** When the temperature is set to a lower value, the model becomes more risk-averse. It significantly amplifies the probability of the most likely token while suppressing all other alternatives.
+* Behavior: The output is highly predictable, consistent, and focused. It follows the most probable path, which is ideal for tasks requiring high factual accuracy or structural integrity.
+* Best for: Technical translation, code generation, mathematical reasoning, and formal documentation.
+* Risk: Setting it too low (near 0) can lead to "repetitive loops" where the model gets stuck in a cycle of the same phrases because it refuses to explore less probable but more natural variations.
+
+**Moderate Temperature (0.5 – 0.8): Balanced and Fluid** This is often considered the "Goldilocks zone" for general-purpose AI interactions. It allows for enough variety to sound human without losing the original intent of the prompt.
+* Behavior: The model occasionally selects the second or third most likely token, leading to more diverse vocabulary and varied sentence structures.
+* Best for: General translation, creative writing, and conversational agents.
+
+**High Temperature (0.9 – 1.5+): Creative and Erratic**
+
+As the temperature increases, the probability distribution becomes "flatter." The gap between the most likely word and the least likely word narrows, making the model much more exploratory.
+* Behavior: The model becomes highly creative, imaginative, and unpredictable. It is more likely to use rare words or unconventional phrasing.
+* Best for: Poetry, brainstorming, fiction writing, or "hallucinating" new ideas where accuracy is secondary to novelty.
+* Risk: At very high values, the model may become incoherent or "hallucinate" nonsensical facts, as it starts choosing tokens that have almost no logical connection to the preceding context.
+
 **top_p** (Nucleus Sampling) This filter restricts the model’s choices to the smallest set of tokens whose cumulative probability reaches 95%. It effectively "prunes" the long tail of low-probability, nonsensical words, ensuring that even when sampling is randomized, the output remains coherent.
 
 **repetition_penalty** This applies a discount to the scores of tokens that have already appeared in the text. A penalty of 1.2 discourages the model from getting stuck in repetitive loops or reusing the same adjectives excessively, which is a common quirk in Causal LM architectures.
