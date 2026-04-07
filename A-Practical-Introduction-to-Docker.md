@@ -240,3 +240,115 @@ If you are already in the terminal and you are inside the folder you want to sha
 
 
 
+## 4. Leveraging Pre-built Images for Machine Translation
+
+One of the greatest advantages of Docker is avoiding "dependency hell." Instead of spending hours compiling C++ libraries or fixing Python version conflicts, you can use images where the software is already optimized and ready to go.
+
+### 4.a. Marian NMT
+
+Marian is a high-performance NMT engine. Compiling it manually requires specific versions of Boost and CUDA. With Docker, you can simply pull it:
+
+`docker run --rm -it lefterav/marian-nmt:1.11.0_sentencepiece_cuda-11.3.0`
+
+Benefit: Provides a ready-to-use environment for training and translation with Marian.
+
+### 4.b. OpenNMT
+
+OpenNMT is one of the most popular frameworks for neural translation. Since it relies heavily on PyTorch or TensorFlow, using the official Docker image ensures the backend is correctly configured.
+
+`docker run --rm -it opennmt/opennmt-py:latest`
+
+C. Eole (Specific GPU version)
+Eole is a modern toolkit built on top of OpenNMT. Because it requires very specific versions of the NVIDIA drivers and PyTorch to function correctly, the "tags" (the text after the colon) can be quite long.
+
+As we discovered, the working version for current environments is:
+
+Bash
+docker pull ghcr.io/eole-nlp/eole:0.1.2-torch2.5.1-ubuntu22.04-cuda12.4
+Why is the tag so long?
+
+0.1.2: The version of the Eole software.
+
+torch2.5.1: The specific version of the PyTorch library.
+
+ubuntu22.04: The base operating system.
+
+cuda12.4: The NVIDIA driver version required.
+
+If any of these components don't match your system or the registry's records, Docker will return a manifest unknown error.
+
+Summary Table for GitHub Wiki
+
+
+
+-----
+6. Automating with Dockerfiles
+Creating your own image ensures that your environment is exactly the same every time you (or a colleague) run it.
+
+1. The Anatomy of a Dockerfile
+Create a file named Dockerfile (no extension) in your project folder. Here are the most common instructions:
+
+FROM: The base image you are starting from (e.g., ubuntu:24.04).
+
+WORKDIR: Sets the "home" directory inside the container for any subsequent commands.
+
+COPY: Moves files from your real computer into the container image.
+
+RUN: Executes commands during the build process (like installing software).
+
+CMD: The default command that runs only when the container starts.
+
+2. A Practical Example
+Let's create an image that comes pre-installed with curl and a custom script.
+
+The Dockerfile:
+
+Dockerfile
+# Start from Ubuntu 24.04
+FROM ubuntu:24.04
+
+# Avoid prompts during installation
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Install dependencies
+RUN apt update && apt install -y curl python3
+
+# Create a working directory
+WORKDIR /app
+
+# Copy a local script into the container
+# (Assuming you have a 'script.py' in your folder)
+COPY script.py .
+
+# What to do when the container starts
+CMD ["python3", "script.py"]
+3. Building the Image
+Once your Dockerfile is saved, you need to "bake" it into an image using the build command.
+
+Bash
+docker build -t my_custom_tool:v1 .
+-t: Stands for "tag." It gives your image a name and a version (v1).
+
+.: This is very important! It tells Docker to look for the Dockerfile in the current directory.
+
+4. Running Your Custom Image
+Now that the image is built, you can run it just like you did with the official Ubuntu image:
+
+Bash
+docker run --name test_run my_custom_tool:v1
+Why use a Dockerfile instead of manual changes?
+Version Control: You can put your Dockerfile on GitHub. Anyone can download it and recreate your exact environment.
+
+Layer Caching: If you change your script but not your installations, Docker is smart enough to only rebuild the "COPY" part, making updates extremely fast.
+
+Documentation: The Dockerfile itself serves as documentation of exactly what software and versions your project requires.
+
+| Instruction / Command | Purpose |
+| :--- | :--- |
+| `FROM <image>` | Defines the base Operating System or environment (e.g., `ubuntu:24.04`). |
+| `WORKDIR /path` | Sets the default working directory for all following instructions. |
+| `COPY <src> <dest>` | Copies files or directories from the Host (your PC) to the Image. |
+| `RUN <command>` | Executes commands during the **build** process (e.g., installing software). |
+| `CMD ["cmd"]` | Specifies the default command that runs when the **container starts**. |
+| `docker build -t <name> .` | The CLI command used to create an image from your `Dockerfile`. |
+
