@@ -256,32 +256,64 @@ Benefit: Provides a ready-to-use environment for training and translation with M
 
 OpenNMT is one of the most popular frameworks for neural translation. Since it relies heavily on PyTorch or TensorFlow, using the official Docker image ensures the backend is correctly configured.
 
-`docker run --rm -it opennmt/opennmt-py:latest`
+`docker run --rm -it yujioshima/opennmt-py`
 
-C. Eole (Specific GPU version)
+### 4.c. Eole (Specific GPU version)
+
 Eole is a modern toolkit built on top of OpenNMT. Because it requires very specific versions of the NVIDIA drivers and PyTorch to function correctly, the "tags" (the text after the colon) can be quite long.
 
-As we discovered, the working version for current environments is:
+`docker run --rm -it ghcr.io/eole-nlp/eole:0.1.2-torch2.5.1-ubuntu22.04-cuda12.4`
 
+## 5. Managing Images: The pull Command
+
+Until now, we have primarily used docker run, which is a "three-in-one" command that:
+
+* Downloads the image (if not present locally).
+* Creates the container instance.
+* Executes the specified process.
+
+However, in professional environments—especially when dealing with massive Machine Translation images (which can exceed 10GB)—it is standard practice to separate the download from the execution using `docker pull`.
+
+Why use docker pull?
+
+* Pre-loading Environments: You can download heavy images (like Eole or Marian) in the background while you continue other tasks.
+* Offline Readiness: Once an image is "pulled," you no longer require an internet connection to instantiate containers from it.
+* Verification: Performing a pull first allows you to verify that the tag and registry permissions are correct before committing to a complex run command with multiple volumes and GPU flags.
+
+**Step-by-Step Execution**
+
+To download the specific Eole image we verified earlier without running it immediately:
+
+`docker pull ghcr.io/eole-nlp/eole:0.1.2-torch2.5.1-ubuntu22.04-cuda12.4`
+
+Once the download is complete, you can verify that the image is stored on your local disk:
+
+`docker images`
+
+Now, when you are ready to work, executing the run command will be instantaneous because Docker will find the image locally:
 Bash
-docker pull ghcr.io/eole-nlp/eole:0.1.2-torch2.5.1-ubuntu22.04-cuda12.4
-Why is the tag so long?
 
-0.1.2: The version of the Eole software.
+`docker run --rm -it --gpus all ghcr.io/eole-nlp/eole:0.1.2-torch2.5.1-ubuntu22.04-cuda12.4`
 
-torch2.5.1: The specific version of the PyTorch library.
+**Comparison: run vs. pull**
 
-ubuntu22.04: The base operating system.
+| Feature | `docker run` | `docker pull` |
+| :--- | :--- | :--- |
+| **Primary Action** | Creates and starts a container instance. | Only downloads the image to the local host. |
+| **Internet Dependency** | Required only if the image is missing locally. | Always required to check for the latest version. |
+| **System Impact** | Consumes RAM, CPU, and Disk (active process). | Consumes Disk Space only (static storage). |
+| **Typical Use Case** | Immediate execution, testing, or processing. | Preparing environments or updating specific tags. |
 
-cuda12.4: The NVIDIA driver version required.
+**Updated Commands Table for GitHub Wiki**
 
-If any of these components don't match your system or the registry's records, Docker will return a manifest unknown error.
+| Command | Purpose |
+| :--- | :--- |
+| `docker pull <image>` | Downloads the image from a registry to your local host. |
+| `docker images` | Lists all images currently stored on your machine. |
+| `docker rmi <image_id>` | **Remove Image:** Deletes the image from your disk to free up space. |
+| `docker run <image>` | Instantiates a container (pulls automatically if missing). |
 
-Summary Table for GitHub Wiki
 
-
-
------
 6. Automating with Dockerfiles
 Creating your own image ensures that your environment is exactly the same every time you (or a colleague) run it.
 
