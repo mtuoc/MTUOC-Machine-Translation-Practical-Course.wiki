@@ -15,20 +15,13 @@ A Virtual Machine is an emulation of a physical computer. It runs on top of a Hy
 
 Docker takes a different approach called OS-level virtualization. Instead of virtualizing the hardware, Docker virtualizes the Operating System itself. Containers run as isolated processes on the host machine but share the host's Linux kernel. They only package the application and the specific libraries needed to run it. They don't need a guest OS.
 
-<html>
-<body>
-<!--StartFragment--><google-sheets-html-origin><style type="text/css"><!--td {border: 1px solid #cccccc;}br {mso-data-placement:same-cell;}--></style>
-Feature | Virtual Machines (VMs) | Docker Containers
--- | -- | --
-Operating System | Each VM has its own full Guest OS. | All containers share the Host OS kernel.
-Size | Large (usually several GBs). | Very small (often just a few MBs).
-Startup Time | Minutes (needs to boot the OS). | Seconds (starts like a normal app).
-Isolation | Fully isolated (more secure by default). | Process-level isolation (very secure, but shares kernel).
-Efficiency | High resource consumption. | Highly efficient; you can run dozens on one PC.
-
-<!--EndFragment-->
-</body>
-</html>
+| Feature | Virtual Machines (VMs) | Docker Containers |
+| :--- | :--- | :--- |
+| **Operating System** | Each VM has its own full Guest OS. | All containers share the Host OS kernel. |
+| **Size** | Large (usually several GBs). | Very small (often just a few MBs). |
+| **Startup Time** | Minutes (needs to boot the OS). | Seconds (starts like a normal app). |
+| **Isolation** | Fully isolated (more secure by default). | Process-level isolation (very secure, but shares kernel). |
+| **Efficiency** | High resource consumption. | Highly efficient; you can run dozens on one PC. |
 
 
 
