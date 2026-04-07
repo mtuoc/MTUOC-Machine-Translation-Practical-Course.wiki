@@ -76,7 +76,7 @@ To enable GPU support, you need to install the NVIDIA Container Toolkit. This ac
 
 `sudo systemctl restart docker`
 
-** How to verify the GPU installation:** 
+**How to verify the GPU installation:** 
 
 Run the following command. If everything is set up correctly, you should see a table showing your GPU statistics:
 
