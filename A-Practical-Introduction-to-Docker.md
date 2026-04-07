@@ -177,3 +177,66 @@ If the list is empty, you have successfully mastered the basics of container cre
 
 
 
+
+## 4. Sharing Data: Bind Mounts
+
+In this section, we will see how to bridge the gap between your physical computer (the Host) and the virtualized environment of the container. This is crucial because, by default, containers are "ephemeral"—meaning any data created inside them is lost as soon as the container is deleted.
+
+A Bind Mount allows you to map a specific folder (or even your entire hard drive) from your computer to a directory inside the container. It works like a real-time mirror: any change made on one side is immediately reflected on the other.
+
+### 4.a. Mapping a Specific Folder
+
+This is the most common and safest way to work. Suppose you have a project folder on your Desktop. You can "mount" it inside the Ubuntu container like this:
+
+**On Linux/macOS:**
+
+`docker run -it --name lab_session -v /Users/yourname/Desktop/my_project:/work ubuntu:24.04 /bin/bash`
+
+**On Windows (PowerShell):**
+
+`docker run -it --name lab_session -v C:\Users\yourname\Desktop\my_project:/work ubuntu:24.04 /bin/bash`
+
+* Left side of the colon (:): The path on your real computer.
+* Right side of the colon (:): The path inside the Docker container (it will be created automatically if it doesn't exist).
+
+### 4.b. Mounting the Entire Hard Drive
+
+In some advanced scenarios—for example, if you need to run a script that scans your whole system or accesses multiple drives—you might want to mount your entire user directory or even the root of your hard drive.
+
+**Warning: Be extremely careful when doing this. If you run a command like rm -rf / inside the container while your whole disk is mounted, you could delete the files on your actual computer.**
+
+To mount your entire User folder:
+
+* Linux/macOS: `-v ~:/host_system`
+* Windows: `-v C:\:/host_system`
+
+**Example command (Linux/macOS):**
+
+`docker run -it --name full_access -v /:/total_disk ubuntu:24.04 /bin/bash`
+
+Once inside, if you type ls /total_disk, you will see your computer's actual file system (Applications, Users, System, etc.).
+
+### 4.c. Useful Shortcut: Mounting the Current Directory
+
+If you are already in the terminal and you are inside the folder you want to share, you don't need to type the full path. You can use these variables:
+
+* Linux/macOS: `-v $(pwd):/app`
+* Windows (PowerShell): `-v ${PWD}:/app`
+
+**Why is this better than copying files?**
+
+* No Duplicate Data: You aren't "uploading" files to the container; you are just giving the container permission to see them.
+* Live Editing: You can keep your favorite code editor (VS Code, Sublime) open on your computer. Every time you save a file, the container sees the update instantly.
+* Persistence: You can delete the container, upgrade the image, or restart Docker. Your files stay exactly where they were on your hard drive.
+
+**Summary Table: Volume Flags**
+
+| Flag Syntax | Context |
+| :--- | :--- |
+| `-v /absolute/path:/target` | Mounts a specific local folder from your computer. |
+| `-v $(pwd):/target` | Mounts the folder you are currently in (Linux/macOS). |
+| `-v /:/target` | Mounts the entire root of your hard drive (Use with caution!). |
+| `-v /path:/target:ro` | **Read-Only:** The container can see files but cannot modify them. |
+
+
+
