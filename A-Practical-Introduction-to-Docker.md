@@ -84,3 +84,83 @@ Run the following command. If everything is set up correctly, you should see a t
 
 Important: While Docker Desktop for Windows now supports GPU acceleration automatically through WSL2, Linux users must manually install the toolkit mentioned above to gain hardware access.
 
+## 3. First Steps: Hands-on with Ubuntu 24.04
+
+In this section, we will learn how to create a container, manage its identity, and execute commands. We will use a "raw" Ubuntu 24.04 image, which is perfect for testing because it is essentially a blank slate.
+
+### Step 1: Creating Containers
+
+When you create a container, you have two options for naming it.
+
+**Option A: The Anonymous Way (Random Name)**
+
+If you don't provide a name, Docker will invent one for you.
+
+`docker run -it ubuntu:24.04 /bin/bash`
+
+If you run docker `ps -a` in another terminal, you might see a name like goofy_pasteur or zen_archimedes.
+
+**Option B: The Professional Way (Custom Name)**
+
+It is much better to assign a specific name for easier management:
+
+`docker run -it --name my_ubuntu_lab ubuntu:24.04 /bin/bash`
+
+Note: The `-it` flags are crucial here. `-i` (interactive) keeps the input open, and `-t` (tty) gives you a functional terminal interface.
+
+### Step 2: Working Inside the Container
+
+Once inside the Ubuntu prompt, you are the root user. Let's try to use a tool that isn't installed yet:
+
+`curl --version`
+
+# Result: bash: curl: command not found
+
+Install the tool:
+
+`apt update && apt install -y curl`
+
+Verify it works:
+
+`curl -I https://www.google.com`
+
+Now, exit the container by typing `exit`.
+
+### Step 3: Executing Commands from the Outside
+
+One of the most useful features of Docker is the ability to run commands inside a container without entering its shell. This is perfect for automation.
+
+First, restart your container (since exit stops it):
+
+`docker start my_ubuntu_lab`
+
+Now, instead of "logging in," let's run curl directly from your host machine's terminal:
+
+`docker exec my_ubuntu_lab curl -I https://www.github.com`
+
+What happened? Docker sent the command to the running container, executed it, and printed the result directly to your screen. This is a very efficient way to interact with services without leaving your main workspace.
+
+### Step 4: Lifecycle Management (Stop & Remove)
+
+Before you can delete a container, you must ensure it is not running. Docker prevents the accidental deletion of active processes.
+
+1. Stop the container:
+
+`docker stop my_ubuntu_lab`
+
+1. Remove the container:
+
+`docker rm my_ubuntu_lab`
+
+The Shortcut: If you want to delete a container immediately without stopping it first, you can use the "force" flag:
+
+`docker rm -f my_ubuntu_lab`
+
+### Step 5: Final Check
+
+To ensure everything is clean, list all your containers:
+
+`docker ps -a`
+
+If the list is empty, you have successfully mastered the basics of container creation, external execution, and cleanup!
+
