@@ -114,7 +114,7 @@ Once inside the Ubuntu prompt, you are the root user. Let's try to use a tool th
 
 `curl --version`
 
-# Result: bash: curl: command not found
+Result: bash: curl: command not found
 
 Install the tool:
 
@@ -163,4 +163,17 @@ To ensure everything is clean, list all your containers:
 `docker ps -a`
 
 If the list is empty, you have successfully mastered the basics of container creation, external execution, and cleanup!
+
+**Summary: basic commands:**
+
+| Command | Description |
+| :--- | :--- |
+| `docker run -it --name <name> <image>` | Create and enter a new named container. |
+| `docker ps -a` | Show all containers (running and stopped). |
+| `docker start <name>` | Wake up a stopped container. |
+| `docker exec <name> <command>` | Run a command inside a running container from the outside. |
+| `docker stop <name>` | Stop a container gracefully. |
+| `docker rm <name>` | Delete a stopped container permanently. |
+
+
 
