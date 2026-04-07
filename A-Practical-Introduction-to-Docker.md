@@ -314,28 +314,27 @@ Bash
 | `docker run <image>` | Instantiates a container (pulls automatically if missing). |
 
 
-6. Automating with Dockerfiles
+## 6. Automating with Dockerfiles
+
 Creating your own image ensures that your environment is exactly the same every time you (or a colleague) run it.
 
-1. The Anatomy of a Dockerfile
+### 6.a. The Anatomy of a Dockerfile
+
 Create a file named Dockerfile (no extension) in your project folder. Here are the most common instructions:
 
-FROM: The base image you are starting from (e.g., ubuntu:24.04).
+* FROM: The base image you are starting from (e.g., ubuntu:24.04).
+* WORKDIR: Sets the "home" directory inside the container for any subsequent commands.
+* COPY: Moves files from your real computer into the container image.
+* RUN: Executes commands during the build process (like installing software).
+* CMD: The default command that runs only when the container starts.
 
-WORKDIR: Sets the "home" directory inside the container for any subsequent commands.
+### 6.b. A Practical Example
 
-COPY: Moves files from your real computer into the container image.
-
-RUN: Executes commands during the build process (like installing software).
-
-CMD: The default command that runs only when the container starts.
-
-2. A Practical Example
 Let's create an image that comes pre-installed with curl and a custom script.
 
 The Dockerfile:
 
-Dockerfile
+```
 # Start from Ubuntu 24.04
 FROM ubuntu:24.04
 
@@ -354,26 +353,28 @@ COPY script.py .
 
 # What to do when the container starts
 CMD ["python3", "script.py"]
-3. Building the Image
+```
+
+### 6.c. Building the Image
+
 Once your Dockerfile is saved, you need to "bake" it into an image using the build command.
 
-Bash
-docker build -t my_custom_tool:v1 .
--t: Stands for "tag." It gives your image a name and a version (v1).
+`docker build -t my_custom_tool:v1 .`
 
-.: This is very important! It tells Docker to look for the Dockerfile in the current directory.
+* -t: Stands for "tag." It gives your image a name and a version (v1).
+* .: This is very important! It tells Docker to look for the Dockerfile in the current directory.
 
-4. Running Your Custom Image
+### 6.d. Running Your Custom Image
+
 Now that the image is built, you can run it just like you did with the official Ubuntu image:
 
-Bash
-docker run --name test_run my_custom_tool:v1
-Why use a Dockerfile instead of manual changes?
-Version Control: You can put your Dockerfile on GitHub. Anyone can download it and recreate your exact environment.
+`docker run --name test_run my_custom_tool:v1`
 
-Layer Caching: If you change your script but not your installations, Docker is smart enough to only rebuild the "COPY" part, making updates extremely fast.
+**Why use a Dockerfile instead of manual changes?**
 
-Documentation: The Dockerfile itself serves as documentation of exactly what software and versions your project requires.
+* Version Control: You can put your Dockerfile on GitHub. Anyone can download it and recreate your exact environment.
+* Layer Caching: If you change your script but not your installations, Docker is smart enough to only rebuild the "COPY" part, making updates extremely fast.
+* Documentation: The Dockerfile itself serves as documentation of exactly what software and versions your project requires.
 
 | Instruction / Command | Purpose |
 | :--- | :--- |
@@ -384,3 +385,85 @@ Documentation: The Dockerfile itself serves as documentation of exactly what sof
 | `CMD ["cmd"]` | Specifies the default command that runs when the **container starts**. |
 | `docker build -t <name> .` | The CLI command used to create an image from your `Dockerfile`. |
 
+
+## 7. Running Long Processes: Using tmux with Docker
+
+When performing heavy tasks like model training, you should never run Docker directly in your main terminal. If the connection is interrupted, the container stops. Instead, you should run it inside a tmux session.
+
+**What is tmux?**
+
+tmux creates a "persistent" terminal session on your computer. You can start a process, "detach" from the session (leave it running in the background), and "attach" back later to check the progress.
+
+**A. Basic Workflow**
+
+1. Create a new session:
+
+Give it a name so you can find it later (e.g., translation).
+
+`tmux new -s sessionname`
+
+2. Inside this new screen, start your long-running process:
+
+`docker run --rm -it --gpus all eole-image eole train ...`
+
+3. Detach from the session:
+    
+Press Ctrl + B, then let go and press D.
+
+The terminal will return to your normal prompt, but Docker is still running in the background.
+
+5. Re-attach later:
+    
+When you want to see if the process is finished:
+    
+`tmux attach -t sessionname`
+
+**B. Why this is essential for Docker**
+
+* Stability: If your SSH connection to a server drops, tmux keeps the session alive.
+* Multi-tasking: You can have one tmux window showing nvidia-smi (to monitor GPU usage) and another window running the actual Docker container.
+* Logging: You can scroll back through the tmux history to see logs that might have been lost in a standard terminal buffer.
+
+**C. Useful tmux Shortcuts for your Wiki**
+
+| Action | Shortcut / Command |
+| :--- | :--- |
+| **Create New Session** | `tmux new -s <name>` |
+| **Detach** (Leave session running in background) | `Ctrl + B`, then `D` |
+| **List All Active Sessions** | `tmux ls` |
+| **Re-attach to a Session** | `tmux attach -t <name>` |
+| **Kill/Terminate a Session** | `tmux kill-session -t <name>` |
+| **Enter Scroll Mode** | `Ctrl + B`, then `[` (Use arrow keys to navigate) |
+
+**D. Combining Docker Detach and tmux** 
+
+While Docker has its own "detached" mode (-d), using tmux is generally preferred for interactive tasks because it allows you to see the standard output (STDOUT) in real-time and interact with the container if it asks for input.
+
+If you are training a model on a remote server, always start tmux first. It is the best insurance against a lost internet connection ruining hours of work.
+
+## 8. Conclusions: Mastering the Containerized Workflow
+
+By implementing the strategies outlined in this tutorial, you have moved from a manual, error-prone setup to a modern, scalable development environment. Whether you are training neural translation models or deploying linguistics tools, Docker provides the consistency needed for academic and professional success.
+
+**Summary of Key Concepts**
+
+* Environment Isolation: No more "it works on my machine" excuses. Docker ensures that dependencies like CUDA, PyTorch, and specialized C++ libraries (Marian/Eole) are encapsulated and version-controlled.
+* Data Persistence: Using Bind Mounts (-v) allows you to keep your heavy datasets and models on your host machine while the container handles the processing power.
+* Automation: Moving from manual commands to Dockerfiles and Build Scripts allows you to recreate complex environments in seconds rather than hours.
+* Operational Stability: Tools like tmux ensure that your long-running translation tasks are protected from network interruptions or local crashes.
+
+**The Golden Rules for a Docker Expert**
+
+* Always use Specific Tags: Avoid using :latest in production. Always specify the version (e.g., 0.1.2-cuda12.4) to ensure your results are reproducible next year.
+* Keep Images Clean: Use the --rm flag for one-off tasks to prevent "container bloat" from filling up your hard drive.
+* Security First: Never mount your entire root directory (/) unless absolutely necessary, and prefer Read-Only (:ro) mounts for your source datasets.
+* Monitor Resources: Use docker stats and nvidia-smi to ensure your containers are utilizing your hardware efficiently.
+
+**Final Commands Cheat Sheet**
+
+| Category | Essential Command |
+| :--- | :--- |
+| **Cleanup** | `docker system prune` — Deletes all unused containers, networks, and images. |
+| **Monitoring** | `docker stats` — Displays a live stream of container(s) resource usage statistics (CPU/RAM). |
+| **Hardware** | `nvidia-smi` — Verifies GPU availability and memory usage both inside and outside Docker. |
+| **Background** | `tmux ls` — Lists all active persistent sessions to check for running training tasks. |
