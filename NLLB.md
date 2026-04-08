@@ -6,6 +6,66 @@ To learn more about this model, you can read the following article:
 
 [NLLB Team. Scaling neural machine translation to 200 languages. Nature 630, 841–846 (2024).](https://doi.org/10.1038/s41586-024-07335-x)
 
+### Testing OpusMT in a Pyhton script
+
+As we did with OpusMT, we can use a script to test a NLLB model. You can change the size of the model (see below), the source and target languages (see the list of available models in Appendix 1) and the sentence to translate. The script is [translateNLLB.py](https://github.com/mtuoc/MTUOC-Machine-Translation-Practical-Course/blob/main/NLLB/translateNLLB.py)[translateNLLB.py](https://github.com/mtuoc/MTUOC-Machine-Translation-Practical-Course/blob/main/NLLB/translateNLLB.py):
+
+```
+from transformers import AutoTokenizer, AutoModelForSeq2SeqLM
+
+def translate_nllb(text, model_name, source_lang, target_lang):
+    """
+    Translates text using the NLLB model.
+    """
+    # 1. Load the tokenizer and model
+    # NLLB uses Auto classes for easier loading
+    tokenizer = AutoTokenizer.from_pretrained(model_name)
+    model = AutoModelForSeq2SeqLM.from_pretrained(model_name)
+
+    # 2. Prepare the input and specify the source language
+    inputs = tokenizer(text, return_tensors="pt", padding=True)
+
+    # 3. Generate the translation specifying the target language code
+    # forced_bos_token_id tells the model which language to translate into
+    forced_bos_token_id = tokenizer.convert_tokens_to_ids(target_lang)
+    translated_tokens = model.generate(
+        **inputs, 
+        forced_bos_token_id=forced_bos_token_id
+    )
+
+    # 4. Decode the output
+    result = tokenizer.decode(translated_tokens[0], skip_special_tokens=True)
+    return result
+
+if __name__ == "__main__":
+    # Model configuration
+    model_id = "facebook/nllb-200-distilled-600M"
+    
+    # Language Codes: 
+    # Spanish: spa_Latn | English: eng_Latn | Catalan: cat_Latn
+    src_code = "eng_Latn" 
+    tgt_code = "spa_Latn"
+    
+    input_sentence = "This is a translated sentence using NLLB."
+
+    print(f"Loading {model_id}...")
+    
+    translation = translate_nllb(input_sentence, model_id, src_code, tgt_code)
+
+    print("-" * 30)
+    print(f"Source ({src_code}): {input_sentence}")
+    print(f"Target ({tgt_code}): {translation}")
+    print("-" * 30)
+```
+
+And the [requirements.txt](https://github.com/mtuoc/MTUOC-Machine-Translation-Practical-Course/blob/main/NLLB/requirements.txt)[requirements.txt](https://github.com/mtuoc/MTUOC-Machine-Translation-Practical-Course/blob/main/NLLB/requirements.txt):
+
+```
+transformers
+torch
+```
+
+
 ## 2. Starting NLLB in MTUOC-server
 
 To start the MTUOC-server using an NLLB model we need to configure 2 files:
