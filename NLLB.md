@@ -58,7 +58,7 @@ if __name__ == "__main__":
     print("-" * 30)
 ```
 
-And the [requirements.txt](https://github.com/mtuoc/MTUOC-Machine-Translation-Practical-Course/blob/main/NLLB/requirements.txt)[requirements.txt](https://github.com/mtuoc/MTUOC-Machine-Translation-Practical-Course/blob/main/NLLB/requirements.txt):
+And the [requirements.txt](https://github.com/mtuoc/MTUOC-Machine-Translation-Practical-Course/blob/main/NLLB/requirements.txt):
 
 ```
 transformers
