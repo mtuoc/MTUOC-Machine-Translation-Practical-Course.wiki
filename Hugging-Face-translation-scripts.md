@@ -4,7 +4,7 @@ In this tutorial we will explore several simple scripts to perform translations 
 
 ## 2. SalamandraTA
 
-This model is distributed in two sizes. The description of the models can be found at:
+This is a model specially finetuned for translation-related taks that is distributed in two sizes. The description of the models can be found at:
 
 * [salamandraTA-2b-instruct](https://huggingface.co/BSC-LT/salamandraTA-2b-instruct)
 * [salamandraTA-7b-instruct](https://huggingface.co/BSC-LT/salamandraTA-7b-instruct)
