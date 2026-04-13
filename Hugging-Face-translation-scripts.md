@@ -89,3 +89,15 @@ Tower-Plus is also a LLM specialized for translation. It is distributed in three
 * [Tower-Plus-9B](https://huggingface.co/Unbabel/Tower-Plus-9B)
 * [Tower-Plus-72B](https://huggingface.co/Unbabel/Tower-Plus-72B)
 
+Basic program:
+
+requirements ([requirements.txt](https://github.com/mtuoc/MTUOC-Machine-Translation-Practical-Course/blob/main/HuggingFace/requirements.txt)):
+
+```
+torch
+transformers
+accelerate
+```
+
+program 
+
