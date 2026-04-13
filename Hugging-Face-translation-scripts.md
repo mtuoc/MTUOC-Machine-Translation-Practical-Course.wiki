@@ -80,3 +80,12 @@ if __name__ == "__main__":
     traduccio = translate_salamandra_manual(frase, model_id, src, tgt)
     print(f"\nTraducció: {traduccio}")
 ``` 
+
+## 3. Tower-Plus
+
+Tower-Plus is also a LLM specialized for translation. It is distributed in three sizes:
+
+* [Tower-Plus-2B](https://huggingface.co/Unbabel/Tower-Plus-2B)
+* [Tower-Plus-9B](https://huggingface.co/Unbabel/Tower-Plus-9B)
+* [Tower-Plus-72B](https://huggingface.co/Unbabel/Tower-Plus-72B)
+
