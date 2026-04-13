@@ -8,6 +8,8 @@ You can access and explore HuggingFace from: [https://huggingface.co/](https://h
 
 MTUOC-server can start several models hosted at HuggingFace to perform translations (or other related tasks). In the examples provided in this tutorial we will explore only the task of translation. In other tutorials we will learn how to perform automatic post-edition and how can be explore models for other tasks.
 
+Before exploring the HuggingFace translator in MTUOC-server you may want to explore several simple scripts for translating with several different models available at HuggingFace: [Hugging Face translation scripts](https://github.com/mtuoc/MTUOC-Machine-Translation-Practical-Course/wiki/Hugging-Face-translation-scripts)
+
 ## General configuration
 
 You should first state in config-server.yaml that you want to use the HuggingFace models for translation:
