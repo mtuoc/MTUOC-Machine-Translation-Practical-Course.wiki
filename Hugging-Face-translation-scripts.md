@@ -11,7 +11,7 @@ This is a model specially finetuned for translation-related taks that is distrib
 
 Basic program:
 
-requirements:
+requirements ([requirements.txt](https://github.com/mtuoc/MTUOC-Machine-Translation-Practical-Course/blob/main/HuggingFace/requirements.txt)):
 
 ```
 torch
@@ -19,7 +19,7 @@ transformers
 accelerate
 ```
 
-program:
+program ([translateSalamandraTA.py](https://github.com/mtuoc/MTUOC-Machine-Translation-Practical-Course/blob/main/HuggingFace/translateSalamandraTA.py)):
 
 ```
 import torch
