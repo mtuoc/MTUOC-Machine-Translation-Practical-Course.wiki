@@ -220,4 +220,75 @@ def run_translategemma_demo():
 
 if __name__ == "__main__":
     run_translategemma_demo()
-``
+```
+
+## 4. Llama 3.1
+
+Meta’s Llama 3.1 is a collection of large language models (LLMs) built on a standard decoder-only transformer architecture, optimized for high-density data processing. The series is categorized by parameter count into three tiers: 8B, 70B, and 405B, each designed for specific hardware constraints and performance requirements. A key technical advancement in this release is the expansion of the context window to 128,000 tokens, which allows the model to retain and process significantly more information in a single prompt compared to previous iterations.
+
+In terms of deployment, the models utilize Grouped-Query Attention (GQA) across all sizes to maintain inference speed even as the context grows. The 405B variant serves as the primary engine for complex reasoning and data generation, while the 8B and 70B models are often used for downstream tasks and local integration due to their lower VRAM requirements. By releasing the model weights under a permissive license, the architecture facilitates independent benchmarking and fine-tuning, allowing developers to implement the system on private infrastructure without relying on external APIs.
+
+Llama 3.1 is a general-purpose Large Language Model (LLM) rather than a dedicated translation system. Unlike task-specific architectures, it is designed for a broad range of computational linguistics, including structured data extraction, logical inference, and code synthesis. Its underlying transformer architecture is optimized for diverse sequence-to-sequence tasks, enabling it to function as a versatile foundation for various natural language processing (NLP) applications.
+
+The model's multilingual capabilities are a result of extensive training on massive datasets incorporating over 30 languages. While it is not an encoder-decoder translation engine by design, its high-dimensional token embeddings and cross-lingual semantic mapping allow it to perform complex translation tasks effectively. Because it processes context at a systemic level, it can translate between language pairs while maintaining technical terminology and grammatical consistency, often outperforming smaller, specialized translation models in zero-shot scenarios.
+
+requirements [requirements.txt](https://github.com/mtuoc/MTUOC-Machine-Translation-Practical-Course/blob/main/HuggingFace/requirements.txt):
+
+program [testLlama.py](https://github.com/mtuoc/MTUOC-Machine-Translation-Practical-Course/blob/main/HuggingFace/testLlama.py)
+
+```
+import torch
+from transformers import AutoTokenizer, AutoModelForCausalLM
+
+def run_llama_inference():
+    model_id = "meta-llama/Llama-3.1-8B-Instruct"
+    
+    tokenizer = AutoTokenizer.from_pretrained(model_id)
+    if tokenizer.pad_token is None:
+        tokenizer.pad_token = tokenizer.eos_token
+
+    model = AutoModelForCausalLM.from_pretrained(
+        model_id,
+        device_map="auto",
+        dtype=torch.bfloat16
+    )
+
+    prompt_text = "Explain the importance of open-source AI models in three bullet points."
+
+    messages = [
+        {"role": "system", "content": "You are a technical assistant."},
+        {"role": "user", "content": prompt_text}
+    ]
+
+    input_ids = tokenizer.apply_chat_template(
+        messages,
+        add_generation_prompt=True,
+        return_tensors="pt"
+    ).to(model.device)
+
+    attention_mask = torch.ones(input_ids.shape, device=model.device)
+
+    print(f"Generating response for model: {model_id}")
+
+    outputs = model.generate(
+        input_ids,
+        attention_mask=attention_mask,
+        max_new_tokens=256,
+        pad_token_id=tokenizer.pad_token_id,
+        eos_token_id=tokenizer.eos_token_id
+    )
+
+    response = tokenizer.decode(outputs[0][input_ids.shape[-1]:], skip_special_tokens=True)
+    
+    print("-" * 30)
+    print(f"Prompt: {prompt_text}")
+    print("-" * 30)
+    print(f"Response: {response}")
+    print("-" * 30)
+
+if __name__ == "__main__":
+    run_llama_inference()
+```
+
+Try changing the prompt and use some prompts for translation.
+
