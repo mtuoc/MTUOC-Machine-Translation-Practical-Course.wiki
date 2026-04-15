@@ -26,10 +26,10 @@ If you want to know more about this tool, you can read:
 SacreBLEU manages three primary string-based metrics:
 
 * **A. BLEU (Bilingual Evaluation Understudy)** BLEU measures the precision of n-grams (sequences of words) between the MT output and the reference.
-- Mechanism: It calculates how many words/phrases in the machine output appear in the human reference.
-- Limitation: It is notoriously bad at the sentence level and does not account for meaning if the exact words differ.
+  * Mechanism: It calculates how many words/phrases in the machine output appear in the human reference.  
+  * Limitation: It is notoriously bad at the sentence level and does not account for meaning if the exact words differ.
 
-[Papineni, K., Roukos, S., Ward, T., & Zhu, W. J. (2002, July). Bleu: a method for automatic evaluation of machine translation. In Proceedings of the 40th annual meeting of the Association for Computational Linguistics (pp. 311-318).](https://aclanthology.org/P02-1040.Pdf]
+   [Papineni, K., Roukos, S., Ward, T., & Zhu, W. J. (2002, July). Bleu: a method for automatic evaluation of machine translation. In Proceedings of the 40th annual meeting of the Association for Computational Linguistics (pp. 311-318).](https://aclanthology.org/P02-1040.Pdf]
 
 B. chrF2 (Character n-gram F-score)
 Unlike BLEU, which looks at whole words, chrF looks at character sequences.
