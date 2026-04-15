@@ -31,27 +31,21 @@ SacreBLEU manages three primary string-based metrics:
 
    [Papineni, K., Roukos, S., Ward, T., & Zhu, W. J. (2002, July). Bleu: a method for automatic evaluation of machine translation. In Proceedings of the 40th annual meeting of the Association for Computational Linguistics (pp. 311-318).](https://aclanthology.org/P02-1040.Pdf]
 
-B. chrF2 (Character n-gram F-score)
-Unlike BLEU, which looks at whole words, chrF looks at character sequences.
+* **B. chrF2 (Character n-gram F-score)**: Unlike BLEU, which looks at whole words, chrF looks at character sequences.
 
-Mechanism: It uses a combination of precision and recall on character n-grams.
+  * Mechanism: It uses a combination of precision and recall on character n-grams.
+  * Strength: It is particularly effective for morphologically rich languages (like Finnish or Hungarian) where word endings change frequently.
+  [Popović, M. (2015, September). chrF: character n-gram F-score for automatic MT evaluation. In Proceedings of the tenth workshop on statistical machine translation (pp. 392-395).](https://aclanthology.org/W15-3049.pdf)
 
-Strength: It is particularly effective for morphologically rich languages (like Finnish or Hungarian) where word endings change frequently.
+* **C. TER (Translation Edit Rate)**: TER measures the amount of editing a human would need to do to make the machine output match the reference exactly.
 
-C. TER (Translation Edit Rate)
-TER measures the amount of editing a human would need to do to make the machine output match the reference exactly.
+  * Mechanism: It calculates the number of insertions, deletions, substitutions, and shifts required.
+  * Interpretation: A lower TER score indicates a better translation (less work for a human editor).
+  [Snover, M., Dorr, B., Schwartz, R., Micciulla, L., & Makhoul, J. (2006). A study of translation edit rate with targeted human annotation. In Proceedings of the 7th Conference of the Association for Machine Translation in the Americas: Technical Papers (pp. 223-231).](https://aclanthology.org/2006.amta-papers.25/)
 
-Mechanism: It calculates the number of insertions, deletions, substitutions, and shifts required.
+* **3. COMET: The Neural Paradigm Shift**: While SacreBLEU metrics look for literal overlaps in text, COMET (Cross-lingual Optimized Metric for Evaluation of Translation) represents a new generation of "neural metrics." Developed by Unbabel, COMET leverages multilingual embeddings (from models like XLM-RoBERTa) to evaluate translations based on meaning rather than just matching characters.
 
-Interpretation: A lower TER score indicates a better translation (less work for a human editor).
-
-3. COMET: The Neural Paradigm Shift
-While SacreBLEU metrics look for literal overlaps in text, COMET (Cross-lingual Optimized Metric for Evaluation of Translation) represents a new generation of "neural metrics."
-
-Developed by Unbabel, COMET leverages multilingual embeddings (from models like XLM-RoBERTa) to evaluate translations based on meaning rather than just matching characters.
-
-Semantic Awareness: COMET can recognize that "The sofa is comfortable" and "The couch is cozy" are excellent translations of each other, even though they share zero n-grams.
-
-Contextual Input: Unlike BLEU, COMET typically takes the Source Text into account alongside the Reference, allowing it to detect if the machine has hallucinated information not present in the original.
-
-Correlation: COMET currently shows a much higher correlation with human judgment than any of the string-based metrics mentioned above.
+  * Semantic Awareness: COMET can recognize that "The sofa is comfortable" and "The couch is cozy" are excellent translations of each other, even though they share zero n-grams.
+  * Contextual Input: Unlike BLEU, COMET typically takes the Source Text into account alongside the Reference, allowing it to detect if the machine has hallucinated information not present in the original.
+  * Correlation: COMET currently shows a much higher correlation with human judgment than any of the string-based metrics mentioned above.
+  [Rei, R., Stewart, C., Farinha, A. C., & Lavie, A. (2020, November). COMET: A neural framework for MT evaluation. In Proceedings of the 2020 conference on empirical methods in natural language processing (emnlp) (pp. 2685-2702).](https://aclanthology.org/2020.emnlp-main.213/)
