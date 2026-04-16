@@ -55,7 +55,7 @@ docker run --gpus all --rm --ipc=host -v /unitname/username/dirname/:/data -w /d
 
 This initiates the actual training. We use accelerate launch to manage the 4-GPU distribution.
 
-``
+```
 docker run --gpus all --rm --ipc=host --shm-size=32gb --ulimit memlock=-1 --ulimit stack=67108864 -v /unitname/username/dirname:/data   -w /data axolotlai/axolotl:main-latest accelerate launch -m axolotl.cli.train config.yaml
 ```
 
@@ -165,8 +165,7 @@ fsdp: []
 fsdp_config: {}
 ```
 
-Final Considerations
+**Final Considerations**
 
-    Verification: After the merge, ensure the /data/lora_output/merged directory contains model.safetensors and the updated tokenizer_config.json.
-
-    Clean-up: Once the merge is verified, you can safely delete temp_prepared and the intermediate checkpoint-XXXX folders to reclaim space on /scratch.
+* Verification: After the merge, ensure the /data/lora_output/merged directory contains model.safetensors and the updated tokenizer_config.json.
+* Clean-up: Once the merge is verified, you can safely delete temp_prepared and the intermediate checkpoint-XXXX folders to reclaim space on /scratch.
