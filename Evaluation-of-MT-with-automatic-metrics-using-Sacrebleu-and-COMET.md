@@ -155,7 +155,7 @@ sacreBLEU: Found 3 systems.
         "TER": "52.5"
     }
 ]
-``
+```
 
 
 
@@ -164,16 +164,15 @@ We have several options for the final results, for example **text**:
 ```
 sacrebleu newstest2019-ref.spa.txt -i eval.en-OpusMT.es eval.en-NLLB600dist.es eval.en-salamandraTA-2b-instruct.es -m bleu chrf ter --format text
 sacreBLEU: Found 3 systems.
-╒═════════════════════════════════════╤════════╤═════════╤═══════╕
-│                              System │  BLEU  │  chrF2  │  TER  │
-╞═════════════════════════════════════╪════════╪═════════╪═══════╡
-│                   eval.en-OpusMT.es │  39.3  │  63.6   │ 46.6  │
-├─────────────────────────────────────┼────────┼─────────┼───────┤
-│              eval.en-NLLB600dist.es │  39.8  │  64.0   │ 46.0  │
-├─────────────────────────────────────┼────────┼─────────┼───────┤
-│ eval.en-salamandraTA-2b-instruct.es │  35.0  │  61.5   │ 52.5  │
-╘═════════════════════════════════════╧════════╧═════════╧═══════╛
+```
 
+| System | BLEU | chrF2 | TER |
+| :--- | :---: | :---: | :---: |
+| eval.en-OpusMT.es | 39.3 | 63.6 | 46.6 |
+| eval.en-NLLB600dist.es | 39.8 | 64.0 | 46.0 |
+| eval.en-salamandraTA-2b-instruct.es | 35.0 | 61.5 | 52.5 |
+
+```
 -----------------
 Metric signatures
 -----------------
