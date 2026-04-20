@@ -289,6 +289,178 @@ The asterisk is a shorthand notation used in research papers to denote Statistic
 Looking at the data in our example, NLLB600dist is the superior model across all three metrics (higher BLEU/chrF2 and lower TER), and these gains are statistically confirmed. Conversely, while salamandraTA-2b shows a significant difference (p=0.001), it is significantly worse than the baseline in this specific test set, as evidenced by its lower BLEU and higher TER.
 
 
+## 3. COMET
+
+### 3.1 Moving Beyond String Matching to Neural Metrics
+
+While SacreBLEU provides a reliable baseline, it often fails to account for synonyms and structural variations. COMET addresses this by using multilingual encoders (XLM-RoBERTa) to map source, machine output, and reference sentences into a shared vector space.
+
+### 3.1. Installation and Requirements
+
+To run COMET it is advisable to have GPU support, but it can also be run without GPU support, but it will be quite slow (be patient). To install COMET (it is highly recommended to use a virtual environment) write:
+
+`pip install unbabel-comet`
+
+Note: COMET relies on heavy neural weights. Upon first execution, the tool will automatically download the required model checkpoints (often >2GB). Ensure you have adequate disk space and a stable connection.
+
+### 3.2. Selecting the Right Model
+
+COMET is a framework, not a single algorithm. Depending on your needs, you can choose between different architectures:
+
+* Unbabel/wmt22-comet-da (default and recommended): The current "workhorse" for MT evaluation. It is reference-based and trained on Direct Assessments (DA).
+* Unbabel/wmt22-cometkiwi-da (Reference-free): A Quality Estimation (QE) model. It evaluates the translation by looking only at the source text, which is invaluable when no human reference is available.
+* Unbabel/XCOMET-XL: A more recent, "explainable" model that not only gives a score but can also pinpoint specific errors within the sentence.
+
+### 3.3. Practical Evaluation: Running the Comparison
+
+To maintain consistency with our previous analysis, we will evaluate our three systems using the standard reference-based model.
+
+The Scoring Command: You can pass multiple translation files simultaneously. The source file (-s) and the reference file (-r) remain constant, while the hypotheses (-t) vary.
+Bash
+
+`comet-score -s newstest2019-ref.eng-GB.txt -r newstest2019-ref.spa.txt -t eval.en-OpusMT.es eval.en-NLLB600dist.es eval.en-salamandraTA-2b-instruct.es --model Unbabel/wmt22-comet-da`
+
+NOTE: as wmt22-comet-da is the default model, you can omit --model Unbabel/wmt22-comet-da. Anyway, it is always a good practice to indicate the model.
+
+As a result, you'll get a score for each segment and the final scores for each system.
+
+```
+eval.en-OpusMT.es	score: 0.8352
+eval.en-NLLB600dist.es	score: 0.8474
+eval.en-salamandraTA-2b-instruct.es	score: 0.8548
+``` 
+
+### 3.4. Statistical Analysis: comet-compare
+
+Just as we did with SacreBLEU, we must determine if the COMET score differences are statistically significant. COMET provides a dedicated script for this that uses Paired T-Tests and Bootstrap Resampling.
+Bash
+
+`comet-compare -s newstest2019-ref.eng-GB.txt -r newstest2019-ref.spa.txt -t eval.en-OpusMT.es eval.en-NLLB600dist.es eval.en-salamandraTA-2b-instruct.es --model Unbabel/wmt22-comet-da`
+
+And we'll get:
+
+```
+x_name: eval.en-OpusMT.es
+y_name: eval.en-NLLB600dist.es
+
+Bootstrap Resampling Results:
+x-mean:	0.8354
+y-mean:	0.8476
+ties (%):	0.0000
+x_wins (%):	0.0000
+y_wins (%):	1.0000
+
+Paired T-Test Results:
+statistic:	-9.9123
+p_value:	0.0000
+Null hypothesis rejected according to t-test.
+Scores differ significantly across samples.
+eval.en-NLLB600dist.es outperforms eval.en-OpusMT.es.
+==========================
+x_name: eval.en-OpusMT.es
+y_name: eval.en-salamandraTA-2b-instruct.es
+
+Bootstrap Resampling Results:
+x-mean:	0.8354
+y-mean:	0.8549
+ties (%):	0.0000
+x_wins (%):	0.0000
+y_wins (%):	1.0000
+
+Paired T-Test Results:
+statistic:	-11.1545
+p_value:	0.0000
+Null hypothesis rejected according to t-test.
+Scores differ significantly across samples.
+eval.en-salamandraTA-2b-instruct.es outperforms eval.en-OpusMT.es.
+==========================
+x_name: eval.en-NLLB600dist.es
+y_name: eval.en-salamandraTA-2b-instruct.es
+
+Bootstrap Resampling Results:
+x-mean:	0.8476
+y-mean:	0.8549
+ties (%):	0.0033
+x_wins (%):	0.0000
+y_wins (%):	0.9967
+
+Paired T-Test Results:
+statistic:	-5.0565
+p_value:	0.0000
+Null hypothesis rejected according to t-test.
+Scores differ significantly across samples.
+eval.en-salamandraTA-2b-instruct.es outperforms eval.en-NLLB600dist.es.
+
+Summary
+If system_x is better than system_y then:
+Null hypothesis rejected according to t-test with p_value=0.05.
+Scores differ significantly across samples.
+system_x \ system_y                  eval.en-OpusMT.es    eval.en-NLLB600dist.es    eval.en-salamandraTA-2b-instruct.es
+-----------------------------------  -------------------  ------------------------  -------------------------------------
+eval.en-OpusMT.es                                         False                     False
+eval.en-NLLB600dist.es               True                                           False
+eval.en-salamandraTA-2b-instruct.es  True                 True
+```
 
 
+**Interpreting COMET Scores**
 
+Unlike BLEU, which ranges from 0 to 100, COMET scores typically range between 0 and 1 (though some older versions used different scales).
+* Higher is better: A score closer to 1.0 indicates a near-perfect translation according to the model's semantic understanding.
+* Negative Scores: Occasionally, very poor translations can result in negative values, indicating a total lack of semantic correspondence.
+
+Once the `comet-compare` execution is complete, the tool generates a comprehensive statistical report. Unlike simpler metrics, COMET utilizes Bootstrap Resampling and Paired T-Tests to ensure that the delta between two models is not merely a byproduct of data noise.
+
+**Statistical Foundations**
+
+The output provides a rigorous look at how two systems compare across thousands of iterations:
+
+* Win Ratio (x_wins vs. y_wins): This metric represents the percentage of bootstrap samples in which a specific system outperformed its competitor. For instance, if y_wins is 1.0000, it signifies that System Y was superior in 100% of the simulated scenarios.
+* Ties: This indicates the frequency with which the two systems performed identically. In neural evaluation, ties are increasingly rare due to the high sensitivity of the embeddings.
+* The p-value: Following standard statistical conventions, a p<0.05 allows us to reject the Null Hypothesis (the assumption that there is no significant difference between the models). In our current results, p=0.0000 indicates absolute statistical confidence.
+
+**Current System Standings* 
+
+Based on the COMET scores, we observe a clear hierarchy of performance that differs from our previous string-based analysis.
+
+I. OpusMT vs. NLLB600dist: While NLLB shows a respectable mean score of 0.8476, it significantly outperforms the OpusMT baseline (0.8354). The statistical test confirms this with a win ratio of 100%, suggesting that NLLB's neural architecture consistently produces more semantically accurate translations.
+
+II. The Emergence of SalamandraTA-2b-instruct. The most notable result is the performance of Salamandra.
+
+* It achieves the highest mean score in the set (0.8549).
+* In a direct head-to-head comparison with NLLB, it wins 99.67% of the time.
+* The summary matrix explicitly marks the comparison as True, meaning Salamandra is statistically superior to both OpusMT and NLLB according to the WMT22-COMET-DA model.
+
+**Summary Matrix** 
+
+The summary table at the end of the report acts as a definitive leaderboard. If a cell is marked True, it confirms that the system in that row is statistically better than the system in that column.
+
+## 4. Final Conclusions: Synthesizing the Evaluation Results
+
+The discrepancy between our SacreBLEU and COMET results provides a profound case study in modern Machine Translation evaluation. While string-based metrics and neural-based metrics often correlate, the outliers—like SalamandraTA-2b-instruct—reveal the limitations of relying on a single source of truth.
+
+### 4.1. The "Metric Gap": Why Salamandra Flipped the Script
+
+In our evaluation, Salamandra ranked last in BLEU but first in COMET. This phenomenon is typically attributed to the nature of Instruction-tuned Large Language Models (LLMs):
+
+* Lexical Flexibility: BLEU requires a word-for-word match with the human reference. Because Salamandra is an "instruct" model, it tends to be more descriptive or uses more sophisticated synonyms. While semantically correct, these variations are penalized by BLEU as "errors."
+* Semantic Adequacy: COMET recognizes that a translation can be "correct" without being an "exact match." It rewards the model for capturing the intent and nuances of the English source text, which is where Salamandra clearly excels.
+* The Verdict: If your priority is a literal, predictable translation, BLEU's top model (NLLB) might be your choice. However, if you seek naturalness and semantic depth, COMET’s winner (Salamandra) is superior.
+
+### 4.2. The Golden Rule: Human-in-the-Loop
+
+While automated metrics like SacreBLEU and COMET are indispensable for rapid iteration and statistical validation, they are not infallible. For high-stakes or professional-grade translation, Human Evaluation remains an mandatory final step.
+
+A comprehensive evaluation strategy should ideally include:
+
+* Direct Assessment (DA): Human experts rate the translation on a scale (e.g., 0–100) based on how well it conveys the meaning of the source.
+* Error Analysis (MQM): Utilizing frameworks like the Multidimensional Quality Metrics to categorize specific issues (e.g., terminology, grammar, style).
+* Post-editing Effort: Measuring the time and number of keystrokes a human translator needs to correct the machine output.
+
+## #4.3. Final Recommendations
+
+To conclude this tutorial, remember that evaluation is not about finding a single "perfect" number, but about understanding the behavior of your model.
+
+* Use SacreBLEU for a quick, reproducible baseline and to ensure lexical consistency.
+* Use COMET to capture semantic quality and to better predict actual human preference.
+* Always perform a qualitative check: Spend time reading at least 50–100 segments of the output. Often, a model with a high COMET score might still have "hallucinations" or stylistic quirks that no automated tool can yet fully quantify.
