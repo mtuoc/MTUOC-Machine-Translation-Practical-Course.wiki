@@ -52,3 +52,168 @@ SacreBLEU manages three primary string-based metrics:
   * Correlation: COMET currently shows a much higher correlation with human judgment than any of the string-based metrics mentioned above.
   
   [Rei, R., Stewart, C., Farinha, A. C., & Lavie, A. (2020, November). COMET: A neural framework for MT evaluation. In Proceedings of the 2020 conference on empirical methods in natural language processing (emnlp) (pp. 2685-2702).](https://aclanthology.org/2020.emnlp-main.213/)
+
+## 2. Sacrebleu
+
+### 2.1. Installation
+
+Install the official Python module from PyPI (Python>=3.9 only):
+
+`pip install sacrebleu`
+
+### 2.2. Basic usage
+
+We have the test set newstest2019-ref.eng-GB.txt with the reference translation newstest2019-ref.spa.txt and the translation to evaluate eval.en-OpusMT.es. If we want to evaluate the BLEU score, we can write:
+
+`sacrebleu newstest2019-ref.spa.txt -i eval.en-OpusMT.es -m bleu`
+
+And well get: 
+```
+{
+ "name": "BLEU",
+ "score": 39.3,
+ "signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+ "verbose_score": "69.0/46.8/34.0/25.2 (BP = 0.965 ratio = 0.966 hyp_len = 52264 ref_len = 54116)",
+ "nrefs": "1",
+ "case": "mixed",
+ "eff": "no",
+ "tok": "13a",
+ "smooth": "exp",
+ "version": "2.6.0"
+}
+```
+We can, of course, calculate several metrics at the same time:
+
+`sacrebleu newstest2019-ref.spa.txt -i eval.en-OpusMT.es -m bleu chrf ter`
+
+getting
+
+```
+sacrebleu newstest2019-ref.spa.txt -i eval.en-OpusMT.es -m bleu chrf ter
+[
+{
+ "name": "BLEU",
+ "score": 39.3,
+ "signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+ "verbose_score": "69.0/46.8/34.0/25.2 (BP = 0.965 ratio = 0.966 hyp_len = 52264 ref_len = 54116)",
+ "nrefs": "1",
+ "case": "mixed",
+ "eff": "no",
+ "tok": "13a",
+ "smooth": "exp",
+ "version": "2.6.0"
+},
+{
+ "name": "chrF2",
+ "score": 63.6,
+ "signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0",
+ "nrefs": "1",
+ "case": "mixed",
+ "eff": "yes",
+ "nc": "6",
+ "nw": "0",
+ "space": "no",
+ "version": "2.6.0"
+},
+{
+ "name": "TER",
+ "score": 46.6,
+ "signature": "nrefs:1|case:lc|tok:tercom|norm:no|punct:yes|asian:no|version:2.6.0",
+ "nrefs": "1",
+ "case": "lc",
+ "tok": "tercom",
+ "norm": "no",
+ "punct": "yes",
+ "asian": "no",
+ "version": "2.6.0"
+}
+]
+```
+
+And we can get the values for several translations at the same time:
+
+```
+sacrebleu newstest2019-ref.spa.txt -i eval.en-OpusMT.es eval.en-NLLB600dist.es eval.en-salamandraTA-2b-instruct.es -m bleu chrf ter
+sacreBLEU: Found 3 systems.
+[
+    {
+        "system": "eval.en-OpusMT.es",
+        "BLEU": "39.3",
+        "chrF2": "63.6",
+        "TER": "46.6"
+    },
+    {
+        "system": "eval.en-NLLB600dist.es",
+        "BLEU": "39.8",
+        "chrF2": "64.0",
+        "TER": "46.0"
+    },
+    {
+        "system": "eval.en-salamandraTA-2b-instruct.es",
+        "BLEU": "35.0",
+        "chrF2": "61.5",
+        "TER": "52.5"
+    }
+]
+``
+
+
+
+We have several options for the final results, for example **text**:
+
+```
+sacrebleu newstest2019-ref.spa.txt -i eval.en-OpusMT.es eval.en-NLLB600dist.es eval.en-salamandraTA-2b-instruct.es -m bleu chrf ter --format text
+sacreBLEU: Found 3 systems.
+╒═════════════════════════════════════╤════════╤═════════╤═══════╕
+│                              System │  BLEU  │  chrF2  │  TER  │
+╞═════════════════════════════════════╪════════╪═════════╪═══════╡
+│                   eval.en-OpusMT.es │  39.3  │  63.6   │ 46.6  │
+├─────────────────────────────────────┼────────┼─────────┼───────┤
+│              eval.en-NLLB600dist.es │  39.8  │  64.0   │ 46.0  │
+├─────────────────────────────────────┼────────┼─────────┼───────┤
+│ eval.en-salamandraTA-2b-instruct.es │  35.0  │  61.5   │ 52.5  │
+╘═════════════════════════════════════╧════════╧═════════╧═══════╛
+
+-----------------
+Metric signatures
+-----------------
+ - BLEU       nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0
+ - chrF2      nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0
+ - TER        nrefs:1|case:lc|tok:tercom|norm:no|punct:yes|asian:no|version:2.6.0
+
+```
+
+or **latex**:
+
+```
+sacrebleu newstest2019-ref.spa.txt -i eval.en-OpusMT.es eval.en-NLLB600dist.es eval.en-salamandraTA-2b-instruct.es -m bleu chrf ter --format latex
+sacreBLEU: Found 3 systems.
+\begin{tabular}{rccc}
+\toprule
+                              System &  BLEU  &  chrF2  &  TER  \\
+\midrule
+                   eval.en-OpusMT.es &  39.3  &  63.6   & 46.6  \\
+              eval.en-NLLB600dist.es &  39.8  &  64.0   & 46.0  \\
+ eval.en-salamandraTA-2b-instruct.es &  35.0  &  61.5   & 52.5  \\
+\bottomrule
+\end{tabular}
+
+-----------------
+Metric signatures
+-----------------
+ - BLEU       nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0
+ - chrF2      nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0
+ - TER        nrefs:1|case:lc|tok:tercom|norm:no|punct:yes|asian:no|version:2.6.0
+```
+
+Please, note that in both cases the system provides the "Metric signatures", that is, the exact configuration figures for each metric (in the example they are the default ones). This information is important and allow for the replication of the experiments and results.
+
+
+
+
+
+
+
+
+
+
