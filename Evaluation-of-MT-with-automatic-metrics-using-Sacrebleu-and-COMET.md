@@ -1,3 +1,7 @@
+## Files for the tutorial
+
+To do this tutorial you can use your own files or the ones at: [https://github.com/mtuoc/MTUOC-Machine-Translation-Practical-Course/tree/main/evaluation](https://github.com/mtuoc/MTUOC-Machine-Translation-Practical-Course/tree/main/evaluation)
+
 ## 1. Evaluating Machine Translation: Metrics and Methodologies
 
 The evaluation of Machine Translation (MT) is a critical bottleneck in the development of NLP systems. While human evaluation remains the "gold standard," it is often prohibitively expensive and time-consuming. This has led to the rise of automated metrics, which allow for rapid, reproducible, and scalable assessment.
