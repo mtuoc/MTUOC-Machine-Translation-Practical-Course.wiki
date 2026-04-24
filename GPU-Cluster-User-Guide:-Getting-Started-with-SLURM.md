@@ -27,7 +27,9 @@ Key benefits:
 
 To run a heavy training process, you must create a shell script (.sh). SLURM reads the configuration from special headers starting with #SBATCH.
 
-Example Script: train_job.sh
+### A. Basic Template
+
+Ideal for simple tests or single-GPU tasks:
 
 ```
 #!/bin/bash
@@ -39,17 +41,57 @@ Example Script: train_job.sh
 #SBATCH --error=logs/job_%j.err       # Error log
 
 # 1. Load your environment
-
 source /path/to/your/env/bin/activate
 
 # 2. Run your code
-
 python train.py --config my_config.yaml
 ```
+
+### B. Advanced Production Script
+
+For multi-GPU training and high-reliability tasks, we recommend this robust template:
+Bash
+
+```
+#!/bin/bash
+#SBATCH --job-name=train_eole_big
+#SBATCH --gres=gpu:4                  # Requesting 4 GPUs
+#SBATCH --cpus-per-task=32            # High CPU count for data loading
+#SBATCH --mem=350G                    # Memory allocation
+#SBATCH --output=logs/eole_%j.log
+#SBATCH --error=logs/eole_%j.err
+
+# --- Environment Setup ---
+# Ensures the script runs in the directory where it was submitted
+cd "$SLURM_SUBMIT_DIR"
+
+# Explicitly isolate assigned GPUs to prevent framework interference
+export CUDA_VISIBLE_DEVICES=$CUDA_VISIBLE_DEVICES
+
+source /path/to/your/env/bin/activate
+
+# --- Execution ---
+export TORCH_NCCL_TIMEOUT=3600
+echo "Starting job ${SLURM_JOB_ID} on $(date) with GPUs: $CUDA_VISIBLE_DEVICES"
+
+eole train -config configBIG.yaml
+
+echo "Job finished on $(date)"
+```
+
+**Why use these specific commands?**
+
+While the #SBATCH headers request the hardware, the following lines ensure your code executes predictably within a shared cluster environment:
+
+* `cd "$SLURM_SUBMIT_DIR"`: By default, SLURM might initialize a job in a system path. This command forces the environment to switch to the directory where you executed the sbatch command. This ensures your relative file paths (e.g., configBIG.yaml or local datasets) are correctly resolved.
+* `export CUDA_VISIBLE_DEVICES=$CUDA_VISIBLE_DEVICES`: Although SLURM manages resource allocation, some "eager" libraries (like PyTorch or TensorFlow) may attempt to scan all system GPUs. By re-exporting this variable, you create a strict sandbox. Your process will only "see" its assigned GPUs, preventing accidental memory collisions with other active users.
+* `%j` in filenames: Including this placeholder in your logs (e.g., job_%j.log) automatically appends the unique Job ID. This prevents new executions from overwriting the results of previous experiments.
 
 To launch it:
 
 `sbatch train_job.sh`
+
+Where train_job.sh is the name of you script.
 
 ## 4. Interactive Mode (srun)
 
