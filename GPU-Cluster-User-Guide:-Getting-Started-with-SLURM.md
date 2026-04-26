@@ -147,6 +147,45 @@ cd "$SLURM_SUBMIT_DIR"
 
 # Your CPU-intensive command
 python prepare_data.py --input /data/raw --output /data/processed
-``
+```
 
  **Policy Rule:** If your task is expected to run for more than 5 minutes or consume more than 8GB of RAM, it must be submitted via SLURM.
+
+## 8. Working Interactively with SLURM (srun)
+
+Sometimes, you don't want to submit a script and wait; you need to debug code, explore a dataset, or test if your environment is correctly configured. For these cases, we use Interactive Sessions.
+
+Running a heavy process directly on the login shell (without SLURM) is strictly prohibited as it bypasses resource management and can crash the server for everyone. Instead, use srun to "check out" a terminal with dedicated resources.
+How to start an interactive session:
+
+To request a terminal with 1 GPU, 8 CPUs, and 32GB of RAM:
+
+`srun --gres=gpu:1 --cpus-per-task=8 --mem=32G --pty bash`
+
+What happens next?
+
+* SLURM looks for an available slot.
+* Once granted, your prompt will change (though it looks similar, you are now inside a "container" of resources).
+
+You can now run python, nvidia-smi, or any command as if you were on your local machine.
+
+Important: When you are finished, type `exit` to release the resources so others can use them.
+
+**Common Use Cases for srun**
+
+* Debugging: Run your training script for just a few steps to ensure there are no ImportError or syntax issues before committing to a long sbatch job.
+* Data Exploration: Open a Python shell to inspect large tensors or preprocess small samples of data.
+* Environment Setup: Install new pip packages or compile C++ extensions that require significant CPU/RAM.
+
+**A Note on Persistence**
+
+Unlike sbatch (which runs in the background even if you close your laptop), an interactive srun session will terminate if your connection drops or you close your terminal. > Recommendation: If you plan to run a long-running process, always use `sbatch`. If you are just "tinkering," use `srun`.
+
+**How do I know I am inside an active session?**
+
+It is easy to lose track of whether you are on the "Login Node" or inside a "Slurm Allocation." You can verify your status with these methods:
+
+* Check the Job ID: Run echo $SLURM_JOB_ID. If it returns a number, you are successfully inside an allocation. If it returns an empty line, you are on the bare metal server (be careful!).
+* Resource Limits: In an active session, Slurm will prevent you from using more CPUs or RAM than you requested, acting as a sandbox for your work.
+
+**Remember:** Always type `exit` when you finish your interactive work to release the GPUs for your colleagues!
