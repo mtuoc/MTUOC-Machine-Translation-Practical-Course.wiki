@@ -122,7 +122,7 @@ It is a common misconception that SLURM is only for GPU-bound training. In reali
 
 If a user executes a high-RAM process (e.g., data preprocessing or large dataset extraction) outside of SLURM, the Operating System may run out of physical memory. This forces the kernel to use Swap (disk space as RAM), which causes an immediate and catastrophic drop in performance for everyone. SLURM prevents this by ensuring that if 350GB of RAM is reserved for training, it remains physically available.
 
-### 7.22. CPU Affinity and Data Bottlenecks
+### 7.2. CPU Affinity and Data Bottlenecks
 
 Deep learning is not just about GPUs; it requires significant CPU power for data augmentation and batch loading. If unmanaged CPU-intensive tasks monopolize the cores, your GPUs will sit idle while waiting for data. Using SLURM ensures your training job has dedicated access to the required number of cores.
 
