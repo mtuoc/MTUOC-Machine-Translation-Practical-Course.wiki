@@ -189,3 +189,48 @@ It is easy to lose track of whether you are on the "Login Node" or inside a "Slu
 * Resource Limits: In an active session, Slurm will prevent you from using more CPUs or RAM than you requested, acting as a sandbox for your work.
 
 **Remember:** Always type `exit` when you finish your interactive work to release the GPUs for your colleagues!
+
+## 9. Exploring Cluster Resources
+
+Before submitting a job, it is good practice to check the available hardware to tailor your resource requests accurately. You can inspect the server's total capacity and current availability using these commands:
+
+### 9.1. Hardware Overview (sinfo)
+
+To see the general state of the node and how many resources are currently free:
+
+`sinfo -o "%n %c %m %G %a"`
+
+* %n: Node name.
+* %c: Total CPU cores.
+* %m: Total RAM (in Megabytes).
+* %G: Total GPUs.
+* %a: Availability status (up/down).
+
+### 9.2. Detailed Resource Breakdown (scontrol)
+
+If you want to see exactly how many CPUs are currently in use versus how many are idle, run:
+
+`scontrol show node <node_name>`
+
+(Replace <node_name> with your server's name, e.g., blackwell-server). Use localhost if you're running the command in the server you want to explore.
+
+Look for the `CfgTRES` (Configured Resources) and `AllocTRES` (Allocated Resources) lines. This will tell you:
+
+* CPUs: Total cores vs. those already running jobs.
+* Memory: Total RAM vs. reserved RAM.
+* GRES: Total GPUs vs. those currently "checked out" by other users.
+
+### 9.3. Real-time Hardware Specs (Non-SLURM)
+
+If you just want to see the "raw" hardware specifications:
+
+* CPUs/Cores: `lscpu | grep "CPU(s):"`
+* Total RAM: `free -h`
+* GPU Models: `nvidia-smi -L`
+
+**Efficiency First** 
+
+When checking resources, remember that requesting exactly what you need (and no more) allows more jobs to run concurrently.
+
+* Avoid Over-allocating: If your data processing only needs 16GB of RAM, do not request 128GB.
+* Check the Queue: Use squeue to see if a colleague is waiting for resources. If you see the server is at 90% capacity, consider if your task can run with fewer GPUs or less memory.
