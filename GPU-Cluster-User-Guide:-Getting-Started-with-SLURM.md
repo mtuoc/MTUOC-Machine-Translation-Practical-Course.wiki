@@ -142,6 +142,7 @@ Bash
 #SBATCH --mem=128G            # Requesting 128GB of RAM
 #SBATCH --gres=gpu:0          # IMPORTANT: Request zero GPUs
 #SBATCH --output=logs/prep_%j.log
+#SBATCH --error=logs/prep_%j.err
 
 cd "$SLURM_SUBMIT_DIR"
 
