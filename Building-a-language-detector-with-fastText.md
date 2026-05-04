@@ -1,0 +1,1 @@
+Tutorial for learning how to build a language detector with fastText
