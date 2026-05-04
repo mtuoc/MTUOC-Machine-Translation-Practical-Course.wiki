@@ -5,6 +5,10 @@ what is fastText (brief explanation)
 
 ### why do we need a language detector
 
-## practical part
+## how to 
 
 installation, usage, ecc..
+
+## practical part
+
+tutorial vero e proprio
