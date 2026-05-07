@@ -55,5 +55,18 @@ The commands supported by fasttext are:
 
 We need a dataset to train our model. The first step is to decide which languages we want to include in the language detector. This choice should be made carefully, considering the languages that are likely to appear in the texts we intend to process or clean.  Once the target languages have been defined, the next step is to collect a set of sentences for each language.  It is important to try to keep the dataset relatively balanced, meaning that each language should be represented by a similar number of examples. This helps prevent the model from becoming biased toward languages with more training data and improves overall detection performance, especially for less frequent or smaller languages.
 
+where to download some training data- vedi se mettere il sito anche se tu non lo hai usato- in caso anche come trasformare i tuoi dati in label se hai csv
+
+### 2.2.1. put our training data into fastText format
+
+this is easily done using:
+
+```
+sed 's/^/__label__pms /' piemontese.txt > corpus_pms.txt
+
+```
+questo è un esempio con il piemontese- immaginandoci che abbiamo un corpus diverso per ogni lingua- poi in caso cambia o aggiungi l'altro corpus
+
+
 
 
