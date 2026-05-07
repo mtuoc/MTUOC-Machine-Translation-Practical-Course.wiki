@@ -117,7 +117,7 @@ $ ./fasttext test langdetect.bin valid.txt
 
 ```
 
-## Improvements by changing some default parameters
+## 2.4. Improvements by changing some default parameters
 
 ```
 ./fasttext supervised -input train.txt -output langdetect_v2 -lr 0.8 -epoch 50 -wordNgrams 3 -minn 3 -maxn 6 -dim 100
@@ -126,6 +126,84 @@ $ ./fasttext test langdetect.bin valid.txt
 questo è come l'ho migliorato io- spiega parametri
 
 poi aggiungi anche come lo miglioravano in language detector (anche per spiegare i parametri) 
+
+## 2.5. How is the model performing?
+
+The following command evaluates the trained fastText language detection model on the validation set, reporting the number of samples (N) and the model’s precision and recall at 1 (P@1 and R@1).
+
+```
+$ ./fasttext test langdetect.bin validation.txt
+N       113745
+P@1     0.911
+R@1     0.911
+
+```
+
+The following command uses the trained fastText model to predict the top 3 most probable languages for each input sentence, along with their associated probabilities. It is particularly useful for inspecting individual predictions and understanding how confident the model is for each language.
+
+You can provide input either from a .txt file or by typing sentences directly in the terminal to test them interactively, as you can see from the following code.
+
+```
+$ ./fasttext predict-prob langdetect.bin - 3
+
+Une dì ti contarai di cuant che o jeri a vore a Meran.
+__label__fur 0.993979 __label__lij 0.00553351 __label__lmo 0.000478289
+O soi lade sù fin su la piche de mont.
+__label__fur 0.499733 __label__lmo 0.427202 __label__lij 0.0658742
+ O Martin Pénet, inte un çenscimento incompleto, o minsoña ciù che 90 interpretaçioin despæge incise in sce di çilindri
+__label__lij 0.999917 __label__fur 0.000103221 __label__lld 1.01267e-05
+L'omosessualitæ a se attreuva in ben ben de speçie animâ
+__label__lij 0.95412 __label__lmo 0.0314805 __label__fur 0.0132229
+Ch'el sia pur anca el rè di badee
+__label__lmo 1.00001 __label__rm 1.01738e-05 __label__fur 1.00501e-05
+
+```
+
+Next
+
+```
+$ ./fasttext test-label langdetect.bin validation.txt> report_languages.txt
+
+$ more report_languages.txt
+
+F1-Score : 0.987379  Precision : 0.992258  Recall : 0.982548   __label__en
+F1-Score : 0.986892  Precision : 0.992872  Recall : 0.980984   __label__de
+F1-Score : 0.801937  Precision : 0.795819  Recall : 0.808149   __label__la
+F1-Score : 0.975089  Precision : 0.976219  Recall : 0.973962   __label__it
+F1-Score : 0.965646  Precision : 0.995738  Recall : 0.937318   __label__pms
+F1-Score : 0.993674  Precision : 0.997279  Recall : 0.990095   __label__lld
+F1-Score : 0.985455  Precision : 0.988032  Recall : 0.982891   __label__fr
+F1-Score : 0.987386  Precision : 0.993053  Recall : 0.981784   __label__es
+F1-Score : 0.797039  Precision : 0.794285  Recall : 0.799813   __label__lij
+F1-Score : 0.736924  Precision : 0.664821  Recall : 0.826569   __label__lmo
+F1-Score : 0.896763  Precision : 0.939293  Recall : 0.857916   __label__rm
+F1-Score : 0.752008  Precision : 0.810430  Recall : 0.701443   __label__fur
+N       113745
+P@1     0.911
+R@1     0.911
+
+```
+
+-Ultimo: per vedere con cosa confondec
+
+```
+$paste validation.txt <(./fasttext predict langdetect.bin validation.txt) | grep "^__label__la" | awk '{print
+ $NF}' | sort | uniq -c | sort -nr
+
+   8033 __label__la
+   1124 __label__lmo
+    376 __label__lij
+    141 __label__rm
+    108 __label__fur
+     60 __label__fr
+     37 __label__en
+     31 __label__de
+     16 __label__it
+     10 __label__es
+      2 __label__pms
+      2 __label__lld
+```
+
 
 
 
