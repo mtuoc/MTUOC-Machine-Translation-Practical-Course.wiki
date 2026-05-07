@@ -23,6 +23,14 @@ $ cd fastText
 $ make
 
 ```
+Running the binary without any argument will print the high level documentation, showing the different use cases supported by fastText:
+
+```
+$ ./fasttext
+
+```
+
+
 
 
 
