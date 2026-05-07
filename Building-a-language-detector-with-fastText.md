@@ -62,10 +62,40 @@ where to download some training data- vedi se mettere il sito anche se tu non lo
 this is easily done using:
 
 ```
-sed 's/^/__label__pms /' piemontese.txt > corpus_pms.txt
+$ sed 's/^/__label__pms /' piemontese.txt > corpus_pms.txt
 
 ```
 questo è un esempio con il piemontese- immaginandoci che abbiamo un corpus diverso per ogni lingua- poi in caso cambia o aggiungi l'altro corpus
+
+
+sempre immaginandoci di avere corpora diversi.
+We will put all our corpora (one for each language) in the same corpus in the following way:
+ 
+
+```
+cat corpus-grande-lij.txt corpus_piccolo_lij_1.txt > corpus_prova_insieme.txt
+
+```
+The following approach is useful when you have a larger number of corpora. Instead of listing each file individually, you can take advantage of shell commands to process them all at once. In this case, ```cat``` is used to concatenate all the text files contained in a folder, and a wildcard (*.txt) allows you to select all .txt files without explicitly naming them.
+
+The output is then piped into ```shuf```, which randomly shuffles the lines, ensuring that the resulting dataset is well mixed. Finally, the combined and shuffled data is saved into a single file.
+
+```
+cat corpora-tutti/*.txt | shuf > corpus_total.txt
+
+```
+
+-Shuffle the data
+
+Shuffling ensures data homogeneity by mixing different sources to prevent ordering bias, while also creating a representative validation set that contains a balanced sample of all original files after the split.
+
+```
+shuf corpus_prova_insieme.txt > corpus_shuffled.txt
+
+```
+
+
+
 
 
 
