@@ -5,7 +5,7 @@ Language identification is the task of automatically recognizing the language of
 For language identification, two pretrained models are available: lid.176.bin and lid.176.ftz
 They were trained on multilingual datasets and support the identification of 176 different languages.
 
-### why do we need a language detector
+%commento
 
 ## how to 
 
