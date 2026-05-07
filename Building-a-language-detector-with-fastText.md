@@ -73,7 +73,7 @@ We will put all our corpora (one for each language) in the same corpus in the fo
  
 
 ```
-cat corpus-grande-lij.txt corpus_piccolo_lij_1.txt > corpus_prova_insieme.txt
+$ cat corpus-grande-lij.txt corpus_piccolo_lij_1.txt > corpus_prova_insieme.txt
 
 ```
 The following approach is useful when you have a larger number of corpora. Instead of listing each file individually, you can take advantage of shell commands to process them all at once. In this case, ```cat``` is used to concatenate all the text files contained in a folder, and a wildcard (*.txt) allows you to select all .txt files without explicitly naming them.
@@ -81,18 +81,55 @@ The following approach is useful when you have a larger number of corpora. Inste
 The output is then piped into ```shuf```, which randomly shuffles the lines, ensuring that the resulting dataset is well mixed. Finally, the combined and shuffled data is saved into a single file.
 
 ```
-cat corpora-tutti/*.txt | shuf > corpus_total.txt
+$ cat corpora-tutti/*.txt | shuf > corpus_total.txt
 
 ```
 
--Shuffle the data
+-**Shuffle the data**
 
 Shuffling ensures data homogeneity by mixing different sources to prevent ordering bias, while also creating a representative validation set that contains a balanced sample of all original files after the split.
 
 ```
-shuf corpus_prova_insieme.txt > corpus_shuffled.txt
+$ shuf corpus_prova_insieme.txt > corpus_shuffled.txt
 
 ```
+
+-**training and validation**
+
+We can then split our training data into training and validation sets. A common and effective strategy is to reserve about 90% of the data for the training set and 10% for validation, although other splits can also be used depending on the specific task and dataset size.
+
+In our example, starting from the full corpus, we applied a 90/10 split. This allowed us to train the model on the majority of the data while still keeping a representative portion for validation.
+
+non so se vuoi spiegare anche i numeri- Totale: 1.137.455, Validazione (10%): ~113.745 righe, Training (90%): ~1.023.710 righe
+
+```
+$ head -n 113745 corpus_total.txt > validation.txt
+
+$ tail -n +113746 corpus_total.txt > train.txt
+
+````
+## 2.3 Train and evaluate the model
+
+```
+$ ./fasttext supervised -input train.txt -output langdetect -dim 16
+
+$ ./fasttext test langdetect.bin valid.txt
+
+```
+
+## Improvements by changing some default parameters
+
+```
+./fasttext supervised -input train.txt -output langdetect_v2 -lr 0.8 -epoch 50 -wordNgrams 3 -minn 3 -maxn 6 -dim 100
+
+```
+questo è come l'ho migliorato io- spiega parametri
+
+poi aggiungi anche come lo miglioravano in language detector (anche per spiegare i parametri) 
+
+
+
+
 
 
 
