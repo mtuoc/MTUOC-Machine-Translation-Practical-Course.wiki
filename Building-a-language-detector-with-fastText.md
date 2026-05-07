@@ -13,6 +13,8 @@ The two already available model can support 176 languages. But if you are workin
 
 # 2. Practical part
 
+per ora metti tutto il codice che hai usato e poi spiegherai cosa effettivamente stai facendo passo per passo)
+
 ## 2.1. Building fastText as a command line tool
 
 To build fastText, use the following:
