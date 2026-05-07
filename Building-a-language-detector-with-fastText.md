@@ -7,10 +7,24 @@ Tutorial for learning how to build a language detector with fastText
 For language identification, two pretrained models are available: lid.176.bin and lid.176.ftz.
 They were trained on multilingual datasets and support the identification of 176 different languages.
 
-## 1.1 Building your own language detector 
+## 1.1. Building your own language detector 
 
 The two already available model can support 176 languages. But if you are working with smaller languages with limited annotated data or scarce digital resources, there may be cases in which you'll need to build your own detector. In such situations, a fast and lightweight language detector using fastText can be trained with just a few command-line instructions, as we will show in this tutorial.
 
 # 2. Practical part
 
-## Building fastText as a command line tool
+## 2.1. Building fastText as a command line tool
+
+To build fastText, use the following:
+
+```
+$ git clone https://github.com/facebookresearch/fastText.git
+$ cd fastText
+$ make
+
+```
+
+
+
+
+
