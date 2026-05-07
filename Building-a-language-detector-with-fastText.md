@@ -53,7 +53,7 @@ The commands supported by fasttext are:
 
 ## 2.2. Our data
 
-We need a dataset to train our model. The first step is to decide which languages we want to include in the language detector. This choice should be made carefully, considering the languages that are likely to appear in the texts we intend to process or clean.\  Once the target languages have been defined, the next step is to collect a set of sentences for each language.\ It is important to try to keep the dataset relatively balanced, meaning that each language should be represented by a similar number of examples. This helps prevent the model from becoming biased toward languages with more training data and improves overall detection performance, especially for less frequent or smaller languages.
+We need a dataset to train our model. The first step is to decide which languages we want to include in the language detector. This choice should be made carefully, considering the languages that are likely to appear in the texts we intend to process or clean.  Once the target languages have been defined, the next step is to collect a set of sentences for each language.  It is important to try to keep the dataset relatively balanced, meaning that each language should be represented by a similar number of examples. This helps prevent the model from becoming biased toward languages with more training data and improves overall detection performance, especially for less frequent or smaller languages.
 
 
 
