@@ -21,17 +21,31 @@ af als am an ar arz as ast av az azb ba bar bcl be bg bh bn bo bpy br bs bxr ca 
 
 ```
 
-## 1.1. Building your own language detector 
+## 1.1. Building your own Language Detector 
 
-The two already available model can support 176 languages. But if you are working with smaller languages with limited annotated data or scarce digital resources, there may be cases in which you'll need to build your own detector. In such situations, a fast and lightweight language detector using fastText can be trained with just a few command-line instructions, as we will show in this tutorial.
+While the two pretrained models already available support 176 languages, they may not be sufficient for every use case. In particular, when working with low-resource or less commonly represented languages with limited annotated data, it may be necessary to train a custom language detector.
 
-# 2. Practical part
+In these situations, fastText allows you to build a fast and lightweight model using only a few command-line instructions, as we will demonstrate in the following sections of this tutorial.
 
-per ora metti tutto il codice che hai usato e poi spiegherai cosa effettivamente stai facendo passo per passo)
+
+# 2. Practical Part
+
+In this practical section, we will explain step by step how to build your own language detector using fastText. 
+
+We will base the tutorial on a real case study: a language detection model designed to recognize both major languages and several minor Italian varieties that are not well covered by the available pretrained models (such as Ligurian, Friulian, and Ladin).
+
+In our setup, we trained a model capable of distinguishing 12 languages:
+
+```
+pms, lmo, rm, lij, fur, lld, la, it, en, fr, es, de
+
+```
+The inclusion of major languages (such as English, French, Spanish, German, and Italian) is important because they frequently appear in real-world data and often co-occur with minority or regional varieties. Adding them helps reduce misclassification and makes the model more robust in realistic multilingual settings.
+
 
 ## 2.1. Building fastText as a Command Line Tool
 
-To get started with fastText, the first step is to install and build the library from source. This can be done by cloning the official repository and compiling it using make:
+To get started with fastText, the first step is to install and build the library from source. This can be done by cloning the official repository and compiling it using ```make```:
 
 ```
 $ git clone https://github.com/facebookresearch/fastText.git
@@ -48,7 +62,7 @@ Running the binary without any arguments will display the built-in documentation
 
 ```
 
-This will print an overview of the available functionalities, including training, evaluation, and prediction tasks:
+This will print an overview of the available functionalities:
 
 ```
 
@@ -72,18 +86,19 @@ The commands supported by fasttext are:
   dump                    dump arguments,dictionary,input/output vectors
 
 ```
-In this tutorial, we focus mainly on three core functionalities: ```supervised```, ```test```, and ```predict```. These correspond respectively to training a supervised text classifier, evaluating its performance, and using it to make predictions on new unseen data.
+In this tutorial, we focus mainly on three core functionalities: ```supervised```, ```test```, and ```predict```. 
+
+These correspond respectively to training a language detector, evaluating its performance, and using it to make predictions on new unseen data.
 
 ## 2.2. Our data
 
-As mentioned in the introduction, we need labeled data to train our supervised classifier.
-Each line of the text file contains a list of labels, followed by the corresponding document. All the labels start by the __label__ prefix, which is how fastText recognize what is a label or what is a word. The model is then trained to predict the labels given the word in the document.
 We need a dataset to train our model. The first step is to decide which languages we want to include in the language detector. This choice should be made carefully, considering the languages that are likely to appear in the texts we intend to process or clean.  Once the target languages have been defined, the next step is to collect a set of sentences for each language.  It is important to try to keep the dataset relatively balanced, meaning that each language should be represented by a similar number of examples. This helps prevent the model from becoming biased toward languages with more training data and improves overall detection performance, especially for less frequent or smaller languages.
-We decided to use almost 100000 segments for each language, dato che lavoravamo con lingue piccole non è stato facilissimo trovare molti dati e per una delle 12 lingue che usavamo avevamo solo 50mila segmenti. L'importante è bilanciare i dati e If you want to train a state-of-the-art model comparable with our pre-trained model, you will need to use a larger quantity of data. We had our own data but if you want to try or download some data you can use Here, we propose to use sentences from the Tatoeba website, which can be downloaded from https://tatoeba.org/eng/downloads. 
 
-nel caso in cui decidessi di usare questi dati da tatoeba 
+In our case, we aimed for around 100,000 segments per language. However, since we were working with smaller languages, collecting data was not always easy, and for one of the 12 languages we only had about 50,000 segments. Despite these differences, maintaining a reasonably balanced dataset remains the most important factor.
 
-let's download the training data:
+In our case, we used our own datasets, but an alternative is to use publicly available resources. One useful option is **Tatoeba**, which provides sentence-level data in many languages and can be downloaded from: https://tatoeba.org/ca/downloads
+
+If you decide to use this dataset, the training data can be downloaded and extracted as follows:
 
 ```
 >> wget http://downloads.tatoeba.org/exports/sentences.tar.bz2
