@@ -152,22 +152,28 @@ The precision is the number of correct labels among the labels predicted by fast
 
 ## 2.4. Improvements by changing some default parameters
 
+You can improve the baseline fastText model by adjusting several training parameters. In our case, we used the following configuration:
+
 ```
 ./fasttext supervised -input train.txt -output langdetect_v2 -lr 0.8 -epoch 50 -wordNgrams 3 -minn 3 -maxn 6 -dim 100
 
 ```
-The number of times each examples is seen (also known as the number of epochs), can be increased using the -epoch option:
+As you can see from the command line above, you can improve the model’s performance by increasing the number of ```epochs```, which determines how many times the model sees the training data during training, allowing it to learn more stable and accurate patterns. In our case, we set it to ```50``` (```-epoch 50```).
 
-Another way to change the learning speed of our model is to increase (or decrease) the learning rate of the algorithm. This corresponds to how much the model changes after processing each example. A learning rate of 0 would mean that the model does not change at all, and thus, does not learn anything. Good values of the learning rate are in the range 0.1 - 1.0- noi abbiamo messo 0.8- spiega meglio cosa comporta questo
+Another way to improve the model is by adjusting the ```learning rate```, which controls how much the model changes after processing each training example. In our case, we set the learning rate to ```0.8``` (```-lr 0.8```), allowing the model to learn faster by updating its weights more aggressively after each iteration.
 
-Finally, we can improve the performance of a model by using word bigrams, instead of just unigrams. This is especially important for classification problems where word order is important, such as sentiment analysis.
+In addition, you can enable word ```n-grams```. We used word n-grams up to length 3 (```-wordNgrams 3```) to help the classifier capture short word sequences and contextual patterns, rather than relying only on single words.
 
-The first way to improve our baseline model is to use subword features, which enhance the classifier by taking into account the structure of words. It uses a simple, yet effective way of incorporating such information: each word is represented by the set of all character ngrams of a given length appearing in that word. As an example, when using subwords of length 3, the word skiing is represented by
+Another way to improve the baseline model is to use ```subword features```, which enhance the classifier by taking into account the internal structure of words. We activated these features with ```-minn 3``` and ```-maxn 6```, so that words were represented through character n-grams of length 3 to 6. For example, using character n-grams of length 3, the word skiing would be represented as:
 
+```
 { skiing, ski, kii, iin, ing }
-A key advantage of these features is that out-of-vocabulary words, such as misspelled words, can still be represented at test time by their subwords representations. This make text classifiers much more robust, especially for problems with small training sets, or for morphologically rich languages. Users can enable these features by simply specifying the value of the minimum and maximum character ngram size with the command line options -minn and -maxn:
 
-n that case, fastText now uses all the character ngrams of length ... The accuracy of the classifier should improve, and be above 98.5%. We can also make the training and testing faster, by using the hierarchical softmax:
+```
+
+A key advantage of subword features is that out-of-vocabulary or misspelled words can still be represented through their character n-grams, making the classifier more robust, especially with small training datasets or morphologically rich languages.
+
+Finally, you can also set the ```embedding dimension```. In our case, we set it to ```100``` (```-dim 100```) in order to obtain richer vector representations while maintaining computational efficiency.
 
 ## 2.5. How is the model performing?
 
