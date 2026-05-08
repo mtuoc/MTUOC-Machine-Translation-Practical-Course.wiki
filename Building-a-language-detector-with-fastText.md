@@ -149,17 +149,32 @@ $ tail -n +113746 corpus_total.txt > train.txt
 ## 2.3 Train and Evaluate the Model
 
 ```
-$ ./fasttext supervised -input train.txt -output langdetect -dim 16
+$ ./fasttext supervised -input training.txt -output langdetect -dim 16
 
-aggiungi cosa ti dovrebbe uscire qui
+Read 21M words
+Number of words:  1927126
+Number of labels: 12
+Progress: 100.0% words/sec/thread: 1779455 lr:  0.000000 avg.loss:  0.195806 ETA:   0h 0m 0s
+```
 
-The -input command line option indicates the file containing the training examples, while the -output option indicates where to save the model. At the end of training, a file model_cooking.bin, containing the trained classifier, is created in the current directory.
+The -input option specifies the training file containing the labeled examples, while the -output option defines the name of the model to be saved. At the end of training, fastText generates a .bin file (in this case langdetect.bin) containing the trained classifier.
 
-$ ./fasttext test langdetect.bin valid.txt
+During training, fastText also prints a log of the learning process, including information such as the number of words and labels, the current loss value, the learning rate, and the training speed. This output is useful to monitor how the model is converging and to check that the training process is proceeding correctly.
+
+To evaluate the model, we use the validation set:
 
 ```
-The output of fastText are the precision at one (P@1) and the recall at one (R@1).
-The precision is the number of correct labels among the labels predicted by fastText. The recall is the number of labels that successfully were predicted, among all the real labels. Let's take an example to make this more clear:
+$ ./fasttext test langdetect.bin validation.txt
+
+N       113745
+P@1     0.911
+R@1     0.911
+
+
+```
+The evaluation reports two main metrics: precision at 1 (P@1) and recall at 1 (R@1).
+
+Precision measures how many of the predicted labels are correct, while recall measures how many of the true labels are correctly identified by the model. Both values are computed at the top prediction (k=1), meaning the model’s most likely label is considered.
 
 ## 2.4. Improvements by changing some default parameters
 
