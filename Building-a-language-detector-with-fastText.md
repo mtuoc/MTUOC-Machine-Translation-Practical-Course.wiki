@@ -123,15 +123,16 @@ $ shuf corpus_prova_insieme.txt > corpus_shuffled.txt
 -**training and validation**
 
 Before training our first classifier, we need to split the data into train and validation. We will use the validation set to evaluate how good the learned classifier is on new data.
-We can then split our training data into training and validation sets. A common and effective strategy is to reserve about 90% of the data for the training set and 10% for validation, although other splits can also be used depending on the specific task and dataset size.
+A common and effective strategy is to reserve about 90% of the data for the training set and 10% for validation, although other splits can also be used depending on the specific task and dataset size.
 
-In our example, starting from the full corpus, we applied a 90/10 split. This allowed us to train the model on the majority of the data while still keeping a representative portion for validation.
+In our example, starting from the full corpus, we applied a 90/10 split. In our case, starting from a total of 1,137,455 examples, this corresponds to approximately 113,745 samples for validation and 1,023,710 samples for training. This allowed us to train the model on the majority of the data while still keeping a representative portion for validation.
 
-non so se vuoi spiegare anche i numeri- Totale: 1.137.455, Validazione (10%): ~113.745 righe, Training (90%): ~1.023.710 righe
+We applied this split as follows:
 
 ```
 $ head -n 113745 corpus_total.txt > validation.txt
-
+```
+```
 $ tail -n +113746 corpus_total.txt > train.txt
 
 ````
@@ -279,6 +280,8 @@ To verify the size of the files, we use the following commands, which allow us t
 ```
 du -sh langdetect.bin
 162M langdetect.bin
+
+```
 
 ```
 du -sh langdetect.ftz
