@@ -78,45 +78,48 @@ let's download the training data:
 
 ### 2.2.1. put our training data into fastText format
 
-da tatoeba invece lo dovresti fare così:
+To prepare our training data for fastText, we first need to convert the raw corpora into the required format, where each line starts with a label followed by the corresponding sentence. This format is essential because fastText uses labeled data for supervised learning: each label must begin with the __label__ prefix, which allows the model to distinguish labels from regular words. The classifier is then trained to predict the correct label based on the words contained in each document.
+
+If the data comes from a structured source such as Tatoeba, this can be done directly from a CSV file using:
 
 ```
 awk -F"\t" '{print"__label__"$2" "$3}' < sentences.csv | shuf > all.txt
 
 ```
 
-this is easily done using:
+This extracts the language label and the sentence, formats them according to fastText requirements, and shuffles the dataset to avoid ordering bias.
+
+When working with separate corpora for each language, we first standardize each file by adding the corresponding label. For example, for Piedmontese:
 
 ```
 $ sed 's/^/__label__pms /' piemontese.txt > corpus_pms.txt
 
 ```
-questo è un esempio con il piemontese- immaginandoci che abbiamo un corpus diverso per ogni lingua- poi in caso cambia o aggiungi l'altro corpus
+This ensures that every line in the corpus is correctly labeled.
 
-
-sempre immaginandoci di avere corpora diversi.
-We will put all our corpora (one for each language) in the same corpus in the following way:
+Once all language-specific corpora are prepared, they can be combined into a single dataset:
  
 
 ```
-$ cat corpus-grande-lij.txt corpus_piccolo_lij_1.txt > corpus_prova_insieme.txt
+$ cat corpus-pms.txt corpus_lmo.txt > corpus_total.txt
 
 ```
+For larger collections of files, we can concatenate everything in a folder using a wildcard:
 The following approach is useful when you have a larger number of corpora. Instead of listing each file individually, you can take advantage of shell commands to process them all at once. In this case, ```cat``` is used to concatenate all the text files contained in a folder, and a wildcard (*.txt) allows you to select all .txt files without explicitly naming them.
 
 The output is then piped into ```shuf```, which randomly shuffles the lines, ensuring that the resulting dataset is well mixed. Finally, the combined and shuffled data is saved into a single file.
 
 ```
-$ cat corpora-tutti/*.txt | shuf > corpus_total.txt
+$ cat my_corpora/*.txt | shuf > corpus_total.txt
 
 ```
 
--**Shuffle the data**
+### 2.2.2. Shuffle the data
 
 Shuffling ensures data homogeneity by mixing different sources to prevent ordering bias, while also creating a representative validation set that contains a balanced sample of all original files after the split.
 
 ```
-$ shuf corpus_prova_insieme.txt > corpus_shuffled.txt
+$ shuf corpus_total.txt > corpus_shuffled.txt
 
 ```
 
