@@ -123,7 +123,7 @@ $ shuf corpus_total.txt > corpus_shuffled.txt
 
 ```
 
--**training and validation**
+### 2.2.3. Training and Validation
 
 Before training our first classifier, we need to split the data into train and validation. We will use the validation set to evaluate how good the learned classifier is on new data.
 A common and effective strategy is to reserve about 90% of the data for the training set and 10% for validation, although other splits can also be used depending on the specific task and dataset size.
@@ -139,7 +139,7 @@ $ head -n 113745 corpus_total.txt > validation.txt
 $ tail -n +113746 corpus_total.txt > train.txt
 
 ````
-## 2.3 Train and evaluate the model
+## 2.3 Train and Evaluate the Model
 
 ```
 $ ./fasttext supervised -input train.txt -output langdetect -dim 16
