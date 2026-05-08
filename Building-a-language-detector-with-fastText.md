@@ -1,6 +1,4 @@
-!El tutorial aún no está completo!
-
-Tutorial for learning how to build a language detector with fastText
+A step-by-step tutorial for building a language detector with **fastText**
 
 # 1. Introduction
 
