@@ -88,7 +88,7 @@ In this tutorial, we focus mainly on three core functionalities: ```supervised``
 
 These correspond respectively to training a language detector, evaluating its performance, and using it to make predictions on new unseen data.
 
-## 2.2. Our data
+## 2.2. Our Data
 
 We need a dataset to train our model. The first step is to decide which languages we want to include in the language detector. This choice should be made carefully, considering the languages that are likely to appear in the texts we intend to process or clean.  
 
@@ -170,7 +170,7 @@ This operation ensures that examples from all languages are evenly distributed t
 
 ### 2.2.3. Training and Validation
 
-Before training our first classifier, we need to split the data into train and validation. We will use the validation set to evaluate how good the learned classifier is on new data.
+Before training our first language detector, we need to split the data into train and validation. We will use the validation set to evaluate how good the learned classifier is on new data.
 A common and effective strategy is to reserve about 90% of the data for the training set and 10% for validation, although other splits can also be used depending on the specific task and dataset size.
 
 In our example, starting from the full corpus, we applied a 90/10 split. In our case, starting from a total of 1,137,455 examples, this corresponds to approximately 113,745 samples for validation and 1,023,710 samples for training. This allowed us to train the model on the majority of the data while still keeping a representative portion for validation.
@@ -197,7 +197,7 @@ Number of labels: 12
 Progress: 100.0% words/sec/thread: 1779455 lr:  0.000000 avg.loss:  0.195806 ETA:   0h 0m 0s
 ```
 
-The ```-input``` option specifies the training file containing the labeled examples, while the -output option defines the name of the model to be saved. At the end of training, fastText generates a ```.bin``` file (in this case ```langdetect.bin```) containing the trained classifier.
+The ```-input``` option specifies the training file containing the labeled examples, while the ```-output``` option defines the name of the model to be saved. At the end of training, fastText generates a ```.bin``` file (in this case ```langdetect.bin```) containing the trained language detector.
 
 During training, fastText also prints a log of the learning process, including information such as the number of words and labels, the current loss value, the learning rate, and the training speed. This output is useful to monitor how the model is converging and to check that the training process is proceeding correctly.
 
