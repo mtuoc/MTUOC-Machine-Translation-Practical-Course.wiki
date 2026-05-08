@@ -208,6 +208,34 @@ $paste validation.txt <(./fasttext predict langdetect.bin validation.txt) | grep
 ```
 ## 2.6. Model Compression
 
+Finally, we can make the size of the model file much smaller, by using model compression:
+
+```
+./fasttext quantize -input train.txt -output langdetect -qnorm -cutoff 50000 -retrain
+
+```
+This command shrinks your model by keeping only the most important information and simplifying its mathematical storage.
+
+First, Feature Selection (```-cutoff 50000```) acts as a filter, keeping only the 50,000 most relevant words and n-grams while discarding the rest. Second, Weight Quantization uses "Product Quantization" to replace heavy, precise decimal numbers with small, memory-efficient indexes (centroids).
+
+The specific parameters ensure a balance between size and quality: -qnorm maintains the consistency of the vectors, while -retrain fine-tunes the model after these cuts to recover lost accuracy. The result is a lightweight ```.ftz``` file that performs nearly as well as the original but occupies a fraction of the space.
+
+After running this command line, you should get a new model, langdetect.ftz, with a file size smaller than 1MB (instead of 350MB for the original model).
+Come possiamo vedere nelle seguenti parti di codice, il comando che usiamo serve per vedere quanto spazio occupa una cartella o un file nel nostro server. vediamo che le dimensioni del modello si riducono di molto
+rendendolo ...
+
+```
+du -sh langdetect.bin
+162M langdetect.bin
+
+```
+du -sh langdetect.ftz
+1.4M langdetect.ftz
+
+```
+
+
+
 
 
 
