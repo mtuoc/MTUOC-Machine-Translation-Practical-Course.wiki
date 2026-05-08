@@ -25,9 +25,9 @@ The two already available model can support 176 languages. But if you are workin
 
 per ora metti tutto il codice che hai usato e poi spiegherai cosa effettivamente stai facendo passo per passo)
 
-## 2.1. Building fastText as a command line tool
+## 2.1. Building fastText as a Command Line Tool
 
-To build fastText, use the following:
+To get started with fastText, the first step is to install and build the library from source. This can be done by cloning the official repository and compiling it using make:
 
 ```
 $ git clone https://github.com/facebookresearch/fastText.git
@@ -35,10 +35,18 @@ $ cd fastText
 $ make
 
 ```
-Running the binary without any argument will print the high level documentation, showing the different use cases supported by fastText:
+Once the compilation is completed, fastText is available as a command line tool. 
+
+Running the binary without any arguments will display the built-in documentation and list all supported commands:
 
 ```
-$ ./fasttext
+./fasttext
+
+```
+
+This will print an overview of the available functionalities, including training, evaluation, and prediction tasks:
+
+```
 
 usage: fasttext <command> <args>
 
@@ -60,7 +68,7 @@ The commands supported by fasttext are:
   dump                    dump arguments,dictionary,input/output vectors
 
 ```
-In this tutorial, we mainly use the supervised, test and predict subcommands, which corresponds to learning (and using) text classifier
+In this tutorial, we focus mainly on three core functionalities: ```supervised```, ```test```, and ```predict```. These correspond respectively to training a supervised text classifier, evaluating its performance, and using it to make predictions on new unseen data.
 
 ## 2.2. Our data
 
