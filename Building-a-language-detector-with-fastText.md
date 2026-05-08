@@ -10,7 +10,7 @@ The resulting tool is fast and efficient, making it suitable for large-scale lan
 
 For language identification, two pretrained models are available: ```lid.176.bin``` and its compressed version ```lid.176.ftz```. These models are trained on large multilingual datasets and support a wide range of languages.
 
-You can download these models from the model release page: [https://fasttext.cc/docs/en/language-identification.html]
+You can download these models from the model release page: https://fasttext.cc/docs/en/language-identification.html
 
 Below we can see the list of ISO language codes corresponding to the supported languages.
 
