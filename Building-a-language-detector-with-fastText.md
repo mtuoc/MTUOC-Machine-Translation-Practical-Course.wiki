@@ -3,12 +3,14 @@
 Tutorial for learning how to build a language detector with fastText
 
 # 1. Introduction
-**Language identification** is the task of automatically recognizing the language of a given text, document, or audio sample.  For textual data, this task can be performed using a language identification model based on **fastText**, an open-source library designed for efficient learning of word representations and sentence classification.  The resulting tool is fast and accurate, capable of recognizing more than 170 languages while requiring less than 1 MB of memory and classifying thousands of documents per second. 
 
-cambia un po questa parte - dici troppe volte delle lingue supportate inoltre aggiungi i codici di quelle che effettivamente sono le lingue supportate
+**Language identification** is the task of automatically recognizing the language of a given text, document, or audio sample.  For textual data, this task can be performed using a language identification model based on **fastText**, an open-source library designed for efficient learning of word representations and sentence classification.
 
-For language identification, two pretrained models are available: lid.176.bin and lid.176.ftz.
-They were trained on multilingual datasets and support the identification of 176 different languages.
+The resulting tool is fast and efficient, making it suitable for large-scale language detection tasks. It requires less than 1 MB of memory in its compressed form and is capable of processing thousands of documents per second, making it practical for real-time applications.
+
+For language identification, two pretrained models are available: ```lid.176.bin``` and its compressed version ```lid.176.ftz```. These models are trained on large multilingual datasets and support a wide range of languages.
+
+Below we can see the list of ISO language codes corresponding to the supported languages.
 
 ### ISO Codes of Languages Supported
 
