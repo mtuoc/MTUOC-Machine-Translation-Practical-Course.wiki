@@ -207,7 +207,7 @@ __label__lmo 1.00001 __label__rm 1.01738e-05 __label__fur 1.00501e-05
 
 ```
 
-Next
+The following command evaluates the trained fastText language detection model at label level on the validation set, producing per-class metrics such as F1-score, precision, and recall:
 
 ```
 $ ./fasttext test-label langdetect.bin validation.txt> report_languages.txt
@@ -231,8 +231,13 @@ P@1     0.911
 R@1     0.911
 
 ```
+The output file reports the performance of the model for each language label individually. For each class, it shows Precision, Recall, and F1-score, which allow a more fine-grained evaluation compared to global accuracy. 
 
--Ultimo: per vedere con cosa confondec
+For example, languages like English (```__label__en```), German (```__label__de```), and French (```__label__fr```) achieve very high scores (around ```0.98–0.99 F1```), indicating strong and balanced performance. Other varieties, such as Lombard (```__label__lmo```) or Ligurian (```__label__lij```), show lower scores, reflecting more difficulty in distinguishing these closely related or low-resource classes.
+
+This type of evaluation is useful to understand which languages are better learned by the model and which ones are more challenging, especially in a multilingual setting with similar linguistic varieties.
+
+Additionally, label-level predictions can be further inspected by comparing true labels with predicted ones, for example using:
 
 ```
 $paste validation.txt <(./fasttext predict langdetect.bin validation.txt) | grep "^__label__la" | awk '{print
@@ -251,6 +256,9 @@ $paste validation.txt <(./fasttext predict langdetect.bin validation.txt) | grep
       2 __label__pms
       2 __label__lld
 ```
+
+This command allows you to analyze how often a specific language (in this case Latin, ```__label__la```) is correctly or incorrectly predicted across the validation set. The resulting distribution helps to identify confusion patterns between languages and provides insight into systematic misclassifications, such as frequent confusion between closely related Romance varieties.
+
 ## 2.6. Model Compression
 
 Finally, we can make the size of the model file much smaller, by using model compression:
