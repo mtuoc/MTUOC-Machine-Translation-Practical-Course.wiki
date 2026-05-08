@@ -53,14 +53,37 @@ The commands supported by fasttext are:
   dump                    dump arguments,dictionary,input/output vectors
 
 ```
+In this tutorial, we mainly use the supervised, test and predict subcommands, which corresponds to learning (and using) text classifier
 
 ## 2.2. Our data
 
+As mentioned in the introduction, we need labeled data to train our supervised classifier.
+Each line of the text file contains a list of labels, followed by the corresponding document. All the labels start by the __label__ prefix, which is how fastText recognize what is a label or what is a word. The model is then trained to predict the labels given the word in the document.
 We need a dataset to train our model. The first step is to decide which languages we want to include in the language detector. This choice should be made carefully, considering the languages that are likely to appear in the texts we intend to process or clean.  Once the target languages have been defined, the next step is to collect a set of sentences for each language.  It is important to try to keep the dataset relatively balanced, meaning that each language should be represented by a similar number of examples. This helps prevent the model from becoming biased toward languages with more training data and improves overall detection performance, especially for less frequent or smaller languages.
+We decided to use almost 100000 segments for each language, dato che lavoravamo con lingue piccole non è stato facilissimo trovare molti dati e per una delle 12 lingue che usavamo avevamo solo 50mila segmenti. L'importante è bilanciare i dati e If you want to train a state-of-the-art model comparable with our pre-trained model, you will need to use a larger quantity of data. We had our own data but if you want to try or download some data you can use Here, we propose to use sentences from the Tatoeba website, which can be downloaded from https://tatoeba.org/eng/downloads. 
 
-where to download some training data- vedi se mettere il sito anche se tu non lo hai usato- in caso anche come trasformare i tuoi dati in label se hai csv
+nel caso in cui decidessi di usare questi dati da tatoeba 
+
+let's download the training data:
+
+```
+>> wget http://downloads.tatoeba.org/exports/sentences.tar.bz2
+>> bunzip2 sentences.tar.bz2
+>> tar xvf sentences.tar
+
+```
+
+
+
 
 ### 2.2.1. put our training data into fastText format
+
+da tatoeba invece lo dovresti fare così:
+
+```
+awk -F"\t" '{print"__label__"$2" "$3}' < sentences.csv | shuf > all.txt
+
+```
 
 this is easily done using:
 
@@ -99,6 +122,7 @@ $ shuf corpus_prova_insieme.txt > corpus_shuffled.txt
 
 -**training and validation**
 
+Before training our first classifier, we need to split the data into train and validation. We will use the validation set to evaluate how good the learned classifier is on new data.
 We can then split our training data into training and validation sets. A common and effective strategy is to reserve about 90% of the data for the training set and 10% for validation, although other splits can also be used depending on the specific task and dataset size.
 
 In our example, starting from the full corpus, we applied a 90/10 split. This allowed us to train the model on the majority of the data while still keeping a representative portion for validation.
@@ -116,9 +140,15 @@ $ tail -n +113746 corpus_total.txt > train.txt
 ```
 $ ./fasttext supervised -input train.txt -output langdetect -dim 16
 
+aggiungi cosa ti dovrebbe uscire qui
+
+The -input command line option indicates the file containing the training examples, while the -output option indicates where to save the model. At the end of training, a file model_cooking.bin, containing the trained classifier, is created in the current directory.
+
 $ ./fasttext test langdetect.bin valid.txt
 
 ```
+The output of fastText are the precision at one (P@1) and the recall at one (R@1).
+The precision is the number of correct labels among the labels predicted by fastText. The recall is the number of labels that successfully were predicted, among all the real labels. Let's take an example to make this more clear:
 
 ## 2.4. Improvements by changing some default parameters
 
@@ -126,9 +156,18 @@ $ ./fasttext test langdetect.bin valid.txt
 ./fasttext supervised -input train.txt -output langdetect_v2 -lr 0.8 -epoch 50 -wordNgrams 3 -minn 3 -maxn 6 -dim 100
 
 ```
-questo è come l'ho migliorato io- spiega parametri
+The number of times each examples is seen (also known as the number of epochs), can be increased using the -epoch option:
 
-poi aggiungi anche come lo miglioravano in language detector (anche per spiegare i parametri) 
+Another way to change the learning speed of our model is to increase (or decrease) the learning rate of the algorithm. This corresponds to how much the model changes after processing each example. A learning rate of 0 would mean that the model does not change at all, and thus, does not learn anything. Good values of the learning rate are in the range 0.1 - 1.0- noi abbiamo messo 0.8- spiega meglio cosa comporta questo
+
+Finally, we can improve the performance of a model by using word bigrams, instead of just unigrams. This is especially important for classification problems where word order is important, such as sentiment analysis.
+
+The first way to improve our baseline model is to use subword features, which enhance the classifier by taking into account the structure of words. It uses a simple, yet effective way of incorporating such information: each word is represented by the set of all character ngrams of a given length appearing in that word. As an example, when using subwords of length 3, the word skiing is represented by
+
+{ skiing, ski, kii, iin, ing }
+A key advantage of these features is that out-of-vocabulary words, such as misspelled words, can still be represented at test time by their subwords representations. This make text classifiers much more robust, especially for problems with small training sets, or for morphologically rich languages. Users can enable these features by simply specifying the value of the minimum and maximum character ngram size with the command line options -minn and -maxn:
+
+n that case, fastText now uses all the character ngrams of length ... The accuracy of the classifier should improve, and be above 98.5%. We can also make the training and testing faster, by using the hierarchical softmax:
 
 ## 2.5. How is the model performing?
 
