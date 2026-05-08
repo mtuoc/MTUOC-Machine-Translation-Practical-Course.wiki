@@ -273,9 +273,8 @@ First, Feature Selection (```-cutoff 50000```) acts as a filter, keeping only th
 
 The specific parameters ensure a balance between size and quality: -qnorm maintains the consistency of the vectors, while -retrain fine-tunes the model after these cuts to recover lost accuracy. The result is a lightweight ```.ftz``` file that performs nearly as well as the original but occupies a fraction of the space.
 
-After running this command line, you should get a new model, langdetect.ftz, with a file size smaller than 1MB (instead of 350MB for the original model).
-Come possiamo vedere nelle seguenti parti di codice, il comando che usiamo serve per vedere quanto spazio occupa una cartella o un file nel nostro server. vediamo che le dimensioni del modello si riducono di molto
-rendendolo ...
+To verify the size of the files, we use the following commands, which allow us to check how much space a file or folder occupies on the server:
+
 
 ```
 du -sh langdetect.bin
@@ -286,6 +285,7 @@ du -sh langdetect.ftz
 1.4M langdetect.ftz
 
 ```
+As we can see, the model size is significantly reduced, going from 162MB to 1.4MB. This makes the compressed version much more efficient in terms of storage and deployment, while still maintaining good performance.
 
 
 
