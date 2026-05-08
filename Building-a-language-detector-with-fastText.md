@@ -48,9 +48,9 @@ The inclusion of major languages (such as English, French, Spanish, German, and 
 To get started with fastText, the first step is to install and build the library from source. This can be done by cloning the official repository and compiling it using ```make```:
 
 ```
-$ git clone https://github.com/facebookresearch/fastText.git
-$ cd fastText
-$ make
+git clone https://github.com/facebookresearch/fastText.git
+cd fastText
+make
 
 ```
 Once the compilation is completed, fastText is available as a command line tool. 
@@ -101,18 +101,18 @@ In our case, we used our own datasets, but an alternative is to use publicly ava
 If you decide to use this dataset, the training data can be downloaded and extracted as follows:
 
 ```
->> wget http://downloads.tatoeba.org/exports/sentences.tar.bz2
->> bunzip2 sentences.tar.bz2
->> tar xvf sentences.tar
+wget http://downloads.tatoeba.org/exports/sentences.tar.bz2
+bunzip2 sentences.tar.bz2
+tar xvf sentences.tar
 
 ```
 
 
 
 
-### 2.2.1. put our training data into fastText format
+### 2.2.1. Put our Data into fastText Format
 
-To prepare our training data for fastText, we first need to convert the raw corpora into the required format, where each line starts with a label followed by the corresponding sentence. This format is essential because fastText uses labeled data for supervised learning: each label must begin with the __label__ prefix, which allows the model to distinguish labels from regular words. The classifier is then trained to predict the correct label based on the words contained in each document.
+To prepare our training data for fastText, we first need to convert the raw corpora into the required format, where each line starts with a label followed by the corresponding sentence. This format is essential because fastText uses labeled data for supervised learning: in the case of language detection, each label corresponds to an ISO language code and must begin with the ```__label__``` prefix. This allows the model to distinguish language labels from the words in the text. The classifier is then trained to predict the correct language label based on the words contained in each document.
 
 If the data comes from a structured source such as Tatoeba, this can be done directly from a CSV file using:
 
@@ -123,10 +123,10 @@ awk -F"\t" '{print"__label__"$2" "$3}' < sentences.csv | shuf > all.txt
 
 This extracts the language label and the sentence, formats them according to fastText requirements, and shuffles the dataset to avoid ordering bias.
 
-When working with separate corpora for each language, we first standardize each file by adding the corresponding label. For example, for Piedmontese:
+When working with separate corpora for each language, we first standardize each file by adding the corresponding ISO language code as a label. In our case, for example with Piedmontese, we proceed as follows:
 
 ```
-$ sed 's/^/__label__pms /' piemontese.txt > corpus_pms.txt
+sed 's/^/__label__pms /' piemontese.txt > corpus_pms.txt
 
 ```
 This ensures that every line in the corpus is correctly labeled.
@@ -135,27 +135,38 @@ Once all language-specific corpora are prepared, they can be combined into a sin
  
 
 ```
-$ cat corpus-pms.txt corpus_lmo.txt > corpus_total.txt
+cat corpus-pms.txt corpus_lmo.txt > corpus_total.txt
 
 ```
-For larger collections of files, we can concatenate everything in a folder using a wildcard:
-The following approach is useful when you have a larger number of corpora. Instead of listing each file individually, you can take advantage of shell commands to process them all at once. In this case, ```cat``` is used to concatenate all the text files contained in a folder, and a wildcard (*.txt) allows you to select all .txt files without explicitly naming them.
+For larger collections of files, we can concatenate everything in a folder using a wildcard. This approach is particularly useful when working with multiple corpora, as it avoids listing each file individually and allows us to process them all at once.
 
-The output is then piped into ```shuf```, which randomly shuffles the lines, ensuring that the resulting dataset is well mixed. Finally, the combined and shuffled data is saved into a single file.
+In our case, we stored all the corpora for the 12 languages in a single directory called ```my_corpora```. We then used ```cat``` to merge all ```.txt``` files in that folder, where the wildcard ```*.txt``` automatically selects all files without explicitly naming them.
+
+The output is then piped into ```shuf```, which randomly shuffles the lines to ensure that the dataset is well mixed and not ordered by language or source. Finally, the resulting data is saved into a single combined file.
 
 ```
-$ cat my_corpora/*.txt | shuf > corpus_total.txt
+cat my_corpora/*.txt | shuf > corpus_total.txt
 
 ```
 
 ### 2.2.2. Shuffle the data
 
-Shuffling ensures data homogeneity by mixing different sources to prevent ordering bias, while also creating a representative validation set that contains a balanced sample of all original files after the split.
+After combining all language-specific corpora into a single dataset, it is important to ensure that the final file is well mixed. Without this step, the data may still preserve a partial ordering based on the original files or languages, which could introduce bias during training and affect the quality of the model.
+
+For instance, after merging files such as:
 
 ```
-$ shuf corpus_total.txt > corpus_shuffled.txt
+cat corpus-pms.txt corpus_lmo.txt > corpus_total.txt
 
 ```
+
+the resulting dataset can still contain grouped segments from the same language. To avoid this, we randomly shuffle all lines in the final corpus:
+
+```
+shuf corpus_total.txt > corpus_shuffled.txt
+
+```
+This operation ensures that examples from all languages are evenly distributed throughout the dataset, improving randomness and making the subsequent training and validation split more reliable.
 
 ### 2.2.3. Training and Validation
 
