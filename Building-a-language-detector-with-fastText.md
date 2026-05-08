@@ -323,7 +323,8 @@ This command allows you to analyze how often a specific language (in this case L
 
 ## 2.6. Model Compression
 
-Finally, we can make the size of the model file much smaller, by using model compression:
+As a final step in our workflow, we can significantly reduce the size of the trained model using fastText’s built-in compression techniques.
+Compression allows us to obtain a much lighter model while preserving most of its predictive performance, and it can be done in the following way:
 
 ```
 ./fasttext quantize -input train.txt -output langdetect -qnorm -cutoff 50000 -retrain
@@ -333,7 +334,7 @@ This command shrinks your model by keeping only the most important information a
 
 First, Feature Selection (```-cutoff 50000```) acts as a filter, keeping only the 50,000 most relevant words and n-grams while discarding the rest. Second, Weight Quantization uses "Product Quantization" to replace heavy, precise decimal numbers with small, memory-efficient indexes (centroids).
 
-The specific parameters ensure a balance between size and quality: -qnorm maintains the consistency of the vectors, while -retrain fine-tunes the model after these cuts to recover lost accuracy. The result is a lightweight ```.ftz``` file that performs nearly as well as the original but occupies a fraction of the space.
+The specific parameters ensure a balance between size and quality: ```-qnorm``` maintains the consistency of the vectors, while -retrain fine-tunes the model after these cuts to recover lost accuracy. The result is a lightweight ```.ftz``` file that performs nearly as well as the original but occupies a fraction of the space.
 
 To verify the size of the files, we use the following commands, which allow us to check how much space a file or folder occupies on the server:
 
