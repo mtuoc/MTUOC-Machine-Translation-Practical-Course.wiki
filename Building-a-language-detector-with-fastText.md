@@ -92,7 +92,9 @@ These correspond respectively to training a language detector, evaluating its pe
 
 ## 2.2. Our data
 
-We need a dataset to train our model. The first step is to decide which languages we want to include in the language detector. This choice should be made carefully, considering the languages that are likely to appear in the texts we intend to process or clean.  Once the target languages have been defined, the next step is to collect a set of sentences for each language.  It is important to try to keep the dataset relatively balanced, meaning that each language should be represented by a similar number of examples. This helps prevent the model from becoming biased toward languages with more training data and improves overall detection performance, especially for less frequent or smaller languages.
+We need a dataset to train our model. The first step is to decide which languages we want to include in the language detector. This choice should be made carefully, considering the languages that are likely to appear in the texts we intend to process or clean.  
+
+Once the target languages have been defined, the next step is to collect a set of sentences for each language. It is important to try to keep the dataset relatively balanced, meaning that each language should be represented by a similar number of examples. This helps prevent the model from becoming biased toward languages with more training data and improves overall detection performance, especially for less frequent or smaller languages.
 
 In our case, we aimed for around 100,000 segments per language. However, since we were working with smaller languages, collecting data was not always easy, and for one of the 12 languages we only had about 50,000 segments. Despite these differences, maintaining a reasonably balanced dataset remains the most important factor.
 
@@ -181,10 +183,12 @@ We applied this split as follows:
 $ head -n 113745 corpus_total.txt > validation.txt
 ```
 ```
-$ tail -n +113746 corpus_total.txt > train.txt
+$ tail -n +113746 corpus_total.txt > training.txt
 
 ````
 ## 2.3 Train and Evaluate the Model
+
+Now that the dataset has been prepared and properly formatted, we can proceed with the training phase. In this step, we use fastText to build the language detection model starting from the labeled data, so that it can later be evaluated on unseen examples.
 
 ```
 $ ./fasttext supervised -input training.txt -output langdetect -dim 16
@@ -195,9 +199,11 @@ Number of labels: 12
 Progress: 100.0% words/sec/thread: 1779455 lr:  0.000000 avg.loss:  0.195806 ETA:   0h 0m 0s
 ```
 
-The -input option specifies the training file containing the labeled examples, while the -output option defines the name of the model to be saved. At the end of training, fastText generates a .bin file (in this case langdetect.bin) containing the trained classifier.
+The ```-input``` option specifies the training file containing the labeled examples, while the -output option defines the name of the model to be saved. At the end of training, fastText generates a ```.bin``` file (in this case ```langdetect.bin```) containing the trained classifier.
 
 During training, fastText also prints a log of the learning process, including information such as the number of words and labels, the current loss value, the learning rate, and the training speed. This output is useful to monitor how the model is converging and to check that the training process is proceeding correctly.
+
+Once the model has been trained, the next step is to evaluate its performance on unseen data. This allows us to understand how well the language detector generalizes beyond the training set.
 
 To evaluate the model, we use the validation set:
 
@@ -210,11 +216,11 @@ R@1     0.911
 
 
 ```
-The evaluation reports two main metrics: precision at 1 (P@1) and recall at 1 (R@1).
+The evaluation reports two main metrics: precision at 1 ```(P@1)``` and recall at 1 ```(R@1)```.
 
 Precision measures how many of the predicted labels are correct, while recall measures how many of the true labels are correctly identified by the model. Both values are computed at the top prediction (k=1), meaning the model’s most likely label is considered.
 
-## 2.4. Improvements by changing some default parameters
+## 2.4. Improvements by Changing some Default Parameters
 
 You can improve the baseline fastText model by adjusting several training parameters. In our case, we used the following configuration:
 
@@ -239,24 +245,16 @@ A key advantage of subword features is that out-of-vocabulary or misspelled word
 
 Finally, you can also set the ```embedding dimension```. In our case, we set it to ```100``` (```-dim 100```) in order to obtain richer vector representations while maintaining computational efficiency.
 
-## 2.5. How is the model performing?
+## 2.5. How is the Model Performing?
 
-The following command evaluates the trained fastText language detection model on the validation set, reporting the number of samples (N) and the model’s precision and recall at 1 (P@1 and R@1).
-
-```
-$ ./fasttext test langdetect.bin validation.txt
-N       113745
-P@1     0.911
-R@1     0.911
-
-```
+After training, we can analyse the model’s performance from different perspectives, moving from a global evaluation to a more detailed, label-level inspection. fastText provides several evaluation tools that help us understand not only how accurate the model is overall, but also how it behaves for each individual language and how confident its predictions are on single examples.
 
 The following command uses the trained fastText model to predict the top 3 most probable languages for each input sentence, along with their associated probabilities. It is particularly useful for inspecting individual predictions and understanding how confident the model is for each language.
 
-You can provide input either from a .txt file or by typing sentences directly in the terminal to test them interactively, as you can see from the following code.
+You can provide input either from a ```.txt file``` or by typing sentences directly in the terminal to test them interactively, as you can see from the following code:
 
 ```
-$ ./fasttext predict-prob langdetect.bin - 3
+./fasttext predict-prob langdetect.bin - 3
 
 Une dì ti contarai di cuant che o jeri a vore a Meran.
 __label__fur 0.993979 __label__lij 0.00553351 __label__lmo 0.000478289
@@ -271,7 +269,7 @@ __label__lmo 1.00001 __label__rm 1.01738e-05 __label__fur 1.00501e-05
 
 ```
 
-The following command evaluates the trained fastText language detection model at label level on the validation set, producing per-class metrics such as F1-score, precision, and recall:
+The next command evaluates the trained fastText language detection model at label level on the validation set, producing per-class metrics such as F1-score, precision, and recall:
 
 ```
 $ ./fasttext test-label langdetect.bin validation.txt> report_languages.txt
@@ -304,7 +302,7 @@ This type of evaluation is useful to understand which languages are better learn
 Additionally, label-level predictions can be further inspected by comparing true labels with predicted ones, for example using:
 
 ```
-$paste validation.txt <(./fasttext predict langdetect.bin validation.txt) | grep "^__label__la" | awk '{print
+paste validation.txt <(./fasttext predict langdetect.bin validation.txt) | grep "^__label__la" | awk '{print
  $NF}' | sort | uniq -c | sort -nr
 
    8033 __label__la
