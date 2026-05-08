@@ -41,7 +41,7 @@ pms, lmo, rm, lij, fur, lld, la, it, en, fr, es, de
 The inclusion of major languages (such as English, French, Spanish, German, and Italian) is important because they frequently appear in real-world data and often co-occur with minority or regional varieties. Adding them helps reduce misclassification and makes the model more robust in realistic multilingual settings.
 
 
-## 2.1. Building fastText as a Command Line Tool
+## 2.1. Building * * fastText * * as a Command Line Tool
 
 To get started with fastText, the first step is to install and build the library from source. This can be done by cloning the official repository and compiling it using ```make```:
 
@@ -110,7 +110,7 @@ tar xvf sentences.tar
 
 
 
-### 2.2.1. Put our Data into fastText Format
+### 2.2.1. Put our Data into * * fastText * * Format
 
 To prepare our training data for fastText, we first need to convert the raw corpora into the required format, where each line starts with a label followed by the corresponding sentence. This format is essential because fastText uses labeled data for supervised learning: in the case of language detection, each label corresponds to an ISO language code and must begin with the ```__label__``` prefix. This allows the model to distinguish language labels from the words in the text. The classifier is then trained to predict the correct language label based on the words contained in each document.
 
@@ -149,7 +149,7 @@ cat my_corpora/*.txt | shuf > corpus_total.txt
 
 ```
 
-### 2.2.2. Shuffle the data
+### 2.2.2. Shuffle the Data
 
 After combining all language-specific corpora into a single dataset, it is important to ensure that the final file is well mixed. Without this step, the data may still preserve a partial ordering based on the original files or languages, which could introduce bias during training and affect the quality of the model.
 
