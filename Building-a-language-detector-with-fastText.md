@@ -30,7 +30,7 @@ In these situations, fastText allows you to build a fast and lightweight model u
 
 In this practical section, we will explain step by step how to build your own language detector using fastText. 
 
-We will base the tutorial on a real case study: a language detection model designed to recognize both major languages and several minor Italian varieties that are not well covered by the available pretrained models (such as Ligurian, Friulian, and Ladin).
+We will base the tutorial on a real case study: a language detection model designed to recognize both some major languages and several minor romance languages spoken in Italy that are not well covered by the available pretrained models (such as Ligurian, Friulian, and Ladin).
 
 In our setup, we trained a model capable of distinguishing 12 languages:
 
@@ -38,7 +38,7 @@ In our setup, we trained a model capable of distinguishing 12 languages:
 pms, lmo, rm, lij, fur, lld, la, it, en, fr, es, de
 
 ```
-The inclusion of major languages (such as English, French, Spanish, German, and Italian) is important because they frequently appear in real-world data and often co-occur with minority or regional varieties. Adding them helps reduce misclassification and makes the model more robust in realistic multilingual settings.
+The inclusion of major languages (such as English, French, Spanish, German, and Italian) is important because they frequently appear in real-world data and often co-occur with minority languages. Adding them helps reduce misclassification and makes the model more robust in realistic multilingual settings.
 
 
 ## 2.1. Building *fastText* as a Command Line Tool
