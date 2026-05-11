@@ -223,7 +223,7 @@ Precision measures how many of the predicted labels are correct, while recall me
 We can improve the baseline fastText model by adjusting several training parameters. In our case, we used the following configuration:
 
 ```
-./fasttext supervised -input train.txt -output langdetect_v2 -lr 0.8 -epoch 50 -wordNgrams 3 -minn 3 -maxn 6 -dim 100
+./fasttext supervised -input training.txt -output langdetect_v2 -lr 0.8 -epoch 50 -wordNgrams 3 -minn 3 -maxn 6 -dim 100
 
 ```
 As you can see from the command line above, we can improve the model’s performance by increasing the number of ```epochs```, which determines how many times the model sees the training data during training, allowing it to learn more stable and accurate patterns. In our case, we set it to ```50``` (```-epoch 50```).
@@ -325,7 +325,7 @@ As a final step in our workflow, we can significantly reduce the size of the tra
 Compression allows us to obtain a much lighter model while preserving most of its predictive performance, and it can be done in the following way:
 
 ```
-./fasttext quantize -input train.txt -output langdetect -qnorm -cutoff 50000 -retrain
+./fasttext quantize -input training.txt -output langdetect -qnorm -cutoff 50000 -retrain
 
 ```
 This command shrinks your model by keeping only the most important information and simplifying its mathematical storage.
