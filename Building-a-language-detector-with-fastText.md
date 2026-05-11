@@ -300,8 +300,8 @@ This type of evaluation is useful to understand which languages are better learn
 Additionally, label-level predictions can be further inspected by comparing true labels with predicted ones, for example using:
 
 ```
-$ paste validation.txt <(./fasttext predict langdetect.bin validation.txt) | grep "^__label__la" | awk '{print
- $NF}' | sort | uniq -c | sort -nr
+$ paste validation.txt <(./fasttext predict langdetect.bin validation.txt) | grep "^__label__la" | awk -F'\t'
+ '{print $NF}' | sort | uniq -c | sort -nr
 
    8033 __label__la
    1124 __label__lmo
