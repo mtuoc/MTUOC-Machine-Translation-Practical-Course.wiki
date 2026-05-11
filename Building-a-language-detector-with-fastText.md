@@ -8,7 +8,7 @@ The resulting tool is fast and efficient, making it suitable for large-scale lan
 
 For language identification, two pretrained models are available: ```lid.176.bin``` and its compressed version ```lid.176.ftz```. These models are trained on large multilingual datasets and support a wide range of languages.
 
-You can download these models from the model release page: https://fasttext.cc/docs/en/language-identification.html
+We can download these models from the model release page: https://fasttext.cc/docs/en/language-identification.html
 
 Below we can see the list of ISO language codes corresponding to the supported languages.
 
@@ -178,10 +178,10 @@ In our example, starting from the full corpus, we applied a 90/10 split. In our 
 We applied this split as follows:
 
 ```
-$ head -n 113745 corpus_total.txt > validation.txt
+head -n 113745 corpus_total.txt > validation.txt
 ```
 ```
-$ tail -n +113746 corpus_total.txt > training.txt
+tail -n +113746 corpus_total.txt > training.txt
 
 ````
 ## 2.3 Train and Evaluate the Model
@@ -220,13 +220,13 @@ Precision measures how many of the predicted labels are correct, while recall me
 
 ## 2.4. Improvements by Changing some Default Parameters
 
-You can improve the baseline fastText model by adjusting several training parameters. In our case, we used the following configuration:
+We can improve the baseline fastText model by adjusting several training parameters. In our case, we used the following configuration:
 
 ```
 ./fasttext supervised -input train.txt -output langdetect_v2 -lr 0.8 -epoch 50 -wordNgrams 3 -minn 3 -maxn 6 -dim 100
 
 ```
-As you can see from the command line above, you can improve the model’s performance by increasing the number of ```epochs```, which determines how many times the model sees the training data during training, allowing it to learn more stable and accurate patterns. In our case, we set it to ```50``` (```-epoch 50```).
+As you can see from the command line above, we can improve the model’s performance by increasing the number of ```epochs```, which determines how many times the model sees the training data during training, allowing it to learn more stable and accurate patterns. In our case, we set it to ```50``` (```-epoch 50```).
 
 Another way to improve the model is by adjusting the ```learning rate```, which controls how much the model changes after processing each training example. In our case, we set the learning rate to ```0.8``` (```-lr 0.8```), allowing the model to learn faster by updating its weights more aggressively after each iteration.
 
@@ -249,10 +249,10 @@ After training, we can analyse the model’s performance from different perspect
 
 The following command uses the trained fastText model to predict the top 3 most probable languages for each input sentence, along with their associated probabilities. It is particularly useful for inspecting individual predictions and understanding how confident the model is for each language.
 
-You can provide input either from a ```.txt file``` or by typing sentences directly in the terminal to test them interactively, as you can see from the following code:
+We can provide input either from a ```.txt file``` or by typing sentences directly in the terminal to test them interactively, as you can see from the following code:
 
 ```
-./fasttext predict-prob langdetect.bin - 3
+$ ./fasttext predict-prob langdetect.bin - 3
 
 Une dì ti contarai di cuant che o jeri a vore a Meran.
 __label__fur 0.993979 __label__lij 0.00553351 __label__lmo 0.000478289
@@ -300,7 +300,7 @@ This type of evaluation is useful to understand which languages are better learn
 Additionally, label-level predictions can be further inspected by comparing true labels with predicted ones, for example using:
 
 ```
-paste validation.txt <(./fasttext predict langdetect.bin validation.txt) | grep "^__label__la" | awk '{print
+$ paste validation.txt <(./fasttext predict langdetect.bin validation.txt) | grep "^__label__la" | awk '{print
  $NF}' | sort | uniq -c | sort -nr
 
    8033 __label__la
@@ -338,13 +338,13 @@ To verify the size of the files, we use the following commands, which allow us t
 
 
 ```
-du -sh langdetect.bin
+$ du -sh langdetect.bin
 162M langdetect.bin
 
 ```
 
 ```
-du -sh langdetect.ftz
+$ du -sh langdetect.ftz
 1.4M langdetect.ftz
 
 ```
