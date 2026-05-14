@@ -76,10 +76,11 @@ To start the MTUOC-server using a model from OpusMT we need to configure 2 files
 
 **config-server.yaml**
 
-We simply need to set the **MTEngine** field to **OpusMT**
+We simply need to set the `MTEngine` field to **OpusMT** and the model's config file in the `model_config`
 
 ```
 MTengine: OpusMT
+model_config: ./opus-mt-en-es/config-OpusMT.yaml
 ...
 ```
 
@@ -87,15 +88,18 @@ MTengine: OpusMT
 
 ```
 OpusMT:
-  model_path: Helsinki-NLP/opus-mt-en-es
+  #model_path: Helsinki-NLP/opus-mt-en-es
+  model_path: "./opus-mt-en-es"
   beam_size: 5
   num_hypotheses: 5
   multilingual_prefix: ""
+  device: cuda
+  #cuda cpu
 ```
 
-In **model_path** we need to state the model we want to use. You can see the full list of models [here](https://huggingface.co/models?sort=downloads&search=Helsinki). Most of the models are bilingual, that is, they can translate from one source language to one target language. For bilingual models we state **multilingual_prefix: ""**, that is, no multilingual prefix. In OpusMT, however, some models are multilingual, meaning that they can translate from and to several languages. In this case we use the **multilingual_prefix**  in the form of **>>id<<** (where id is a valid target language ID of the model.) For example, **>>ca<<** to translate to Catalan.
+In `model_path` we need to state the model we want to use. You can see the full list of models [here](https://huggingface.co/models?sort=downloads&search=Helsinki). Most of the models are bilingual, that is, they can translate from one source language to one target language. For bilingual models we state `multilingual_prefix: ""`, that is, no multilingual prefix. In OpusMT, however, some models are multilingual, meaning that they can translate from and to several languages. In this case we use the `multilingual_prefix`  in the form of **>>id<<** (where id is a valid target language ID of the model.) For example, **>>ca<<** to translate to Catalan.
 
-The parameters **beam_search** and **num_hypotheses** are related to the number of translation candidates the model will provide for each source sentence.
+The parameters `beam_search` and `num_hypotheses` are related to the number of translation candidates the model will provide for each source sentence.
 
 You may need to install the requirements. If you plan to use only OpusMT you don't need to install the whole set of requirements for MTUOC-server, but the specific ones that are in the requirements-OpusMT.txt file. The requirements are:
 
