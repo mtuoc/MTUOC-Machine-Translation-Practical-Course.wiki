@@ -297,28 +297,6 @@ For example, languages like English (```__label__en```), German (```__label__de`
 
 This type of evaluation is useful to understand which languages are better learned by the model and which ones are more challenging, especially in a multilingual setting with similar linguistic varieties.
 
-Additionally, label-level predictions can be further inspected by comparing true labels with predicted ones, for example using:
-
-```
-$ paste validation.txt <(./fasttext predict langdetect.bin validation.txt) | grep "^__label__la" | awk -F'\t'
- '{print $NF}' | sort | uniq -c | sort -nr
-
-   8033 __label__la
-   1124 __label__lmo
-    376 __label__lij
-    141 __label__rm
-    108 __label__fur
-     60 __label__fr
-     37 __label__en
-     31 __label__de
-     16 __label__it
-     10 __label__es
-      2 __label__pms
-      2 __label__lld
-```
-
-This command allows you to analyze how often a specific language (in this case Latin, ```__label__la```) is correctly or incorrectly predicted across the validation set. The resulting distribution helps to identify confusion patterns between languages and provides insight into systematic misclassifications, such as frequent confusion between closely related Romance varieties.
-
 ## 2.6. Model Compression
 
 As a final step in our workflow, we can significantly reduce the size of the trained model using fastText’s built-in compression techniques.
