@@ -306,4 +306,53 @@ special_tokens:
   pad_token: "<|end_of_text|>"
 ```
 
+-----
+
+Now, to exit the docker:
+
+* Write `exit` and Enter.
+* `Ctrl + D`
+
+
+Executar des de fora:
+
+docker run -d --gpus all --rm \
+    --name axolotl_fft_job \
+    --ipc=host \
+    --shm-size=32gb \
+    --ulimit memlock=-1 \
+    --ulimit stack=67108864 \
+    -v /scratch/aoliverg/provesaxolotl:/data \
+    -w /data \
+    axolotlai/axolotl:main-latest \
+    accelerate launch -m axolotl.cli.train examples/llama-3/lora-1b.yml
+
+Mirar què està fent
+
+docker logs -f axolotl_fft_job
+
+
+runSlrum.sh
+
+#!/bin/bash
+#SBATCH --job-name=axolotl-fft
+#SBATCH --partition=prod
+#SBATCH --gres=gpu:1                  # Demana 1 GPU (pots posar gpu:all si vols utilitzar totes les del node)
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=1
+#SBATCH --cpus-per-task=4             # Nuclis de CPU assignats per a la feina
+#SBATCH --mem=32G                     # Memòria RAM reservada del sistema
+#SBATCH --time=24:00:00                # Temps màxim (24 hores)
+#SBATCH --output=fft_axolotl_%j.log    # El log es guardarà aquí (ex: fft_axolotl_1234.log)
+
+# Executem el Docker passant-li la ruta correcta del yml relativa a /data
+docker run --gpus all --rm \
+    --ipc=host \
+    --shm-size=32gb \
+    --ulimit memlock=-1 \
+    --ulimit stack=67108864 \
+    -v /scratch/aoliverg/provesaxolotl:/data \
+    -w /data \
+    axolotlai/axolotl:main-latest \
+    accelerate launch -m axolotl.cli.train examples/llama-3/lora-1b.yml
 
