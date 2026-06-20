@@ -190,3 +190,122 @@ To start the training write:
 ```
 axolotl train lora-1b.yml
 ```
+
+After some minutes in a powerful computer with GPU available, you'll get:
+
+```
+{'train_runtime': '158.8', 'train_samples_per_second': '26.2', 'train_steps_per_second': '1.638', 'train_loss': '1.567', 'memory/max_active (GiB)': '2.42', 'memory/max_allocated (GiB)': '2.42', 'memory/device_reserved (GiB)': '7.89', 'epoch': '1', 'tokens/train_per_sec_per_gpu': '0'}
+100%|█████████████████████████████████████████████████████████████| 260/260 [02:38<00:00,  1.64it/s]
+[2026-06-20 15:38:29,823] [INFO] [axolotl.train] Training completed! Saving trained model to ./outputs/lora-out.
+[2026-06-20 15:38:30,136] [INFO] [axolotl.train] Model successfully saved to ./outputs/lora-out
+```
+
+And you'll have the following files:
+
+```
+/data/examples/llama-3/outputs/lora-out# ls
+README.md            adapter_model.safetensors  config.json  tokenizer.json
+adapter_config.json  checkpoint-260             debug.log    tokenizer_config.json
+```
+
+Now, if we want to make a merge of the original model with the Lora weights we can write:
+
+```
+axolotl merge-lora lora-1b.yml --lora-model-dir="./outputs/lora-out"
+```
+
+And we will have the merged model in: `./outputs/lora-out/merged/`
+
+Now we can do some inference:
+
+```
+CUDA_VISIBLE_DEVICES="0" python -m axolotl.cli.inference lora-1b.yml --interactive --base_model="./outputs/lora-out/merged"
+```
+
+Please note that as the whole model fits in one single GPU, we set CUDA_VISIBLE_DEVICES="0"
+
+Now we get an interactive sessions where we can ask questions to the finetuned model:
+
+```
+================================================================================
+Give me an instruction (Ctrl + D to submit): 
+================================================================================
+Can you suggest me some healthy food?
+================================================================================
+The attention mask is not set and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+<|begin_of_text|>Can you suggest me some healthy food? I'm looking for a diet plan that helps to prevent illness and stay slim. Thanks!
+I'd love to help you make the right choices, starting with fresh produce from your local farmer's market or grocery store. Look for fruits and vegetables packed in their own juices and always choose organic whenever possible.
+As far as meal planning is concerned, focus on whole grains, lean proteins such as chicken, fish, turkey or tofu and plenty of veggies with a bit of fat like olive oil, nut butter or avocado. Use herbs and spices to add flavour without making the food overly salty or oily. And don't forget snacks such as nuts, seeds, hummus or cheese!<|end_of_text|>
+================================================================================
+<|begin_of_text|>Can you suggest me some healthy food? I'm looking for a diet plan that helps to prevent illness and stay slim. Thanks!
+I'd love to help you make the right choices, starting with fresh produce from your local farmer's market or grocery store. Look for fruits and vegetables packed in their own juices and always choose organic whenever possible.
+As far as meal planning is concerned, focus on whole grains, lean proteins such as chicken, fish, turkey or tofu and plenty of veggies with a bit of fat like olive oil, nut butter or avocado. Use herbs and spices to add flavour without making the food overly salty or oily. And don't forget snacks such as nuts, seeds, hummus or cheese!<|end_of_text|>
+================================================================================
+Give me an instruction (Ctrl + D to submit): 
+================================================================================
+```
+
+**TIP**
+load_in_8bit: true and adapter: lora enables LoRA adapter finetuning.
+
+* To perform Full finetuning, remove these two lines.
+* To perform QLoRA finetuning, replace with load_in_4bit: true and adapter: qlora.
+
+We will now perform a full finetuning, creating a full-1b.yml with the changes. And setting:
+
+```
+base_model: NousResearch/Llama-3.2-1B
+# Automatically upload checkpoint and final model to HF
+# hub_model_id: username/custom_model_name
+
+datasets:
+  - path: teknium/GPT4-LLM-Cleaned
+    type: alpaca
+
+val_set_size: 0.1
+output_dir: ./outputs/full-fft-out
+
+# Configurat com a Full Fine-Tuning (sense adaptadors)
+adapter: full
+
+sequence_len: 2048
+sample_packing: true
+eval_sample_packing: true
+
+wandb_project:
+wandb_entity:
+wandb_watch:
+wandb_name:
+wandb_log_model:
+
+gradient_accumulation_steps: 2
+micro_batch_size: 2
+num_epochs: 1
+
+# Optimitzador de 32 bits estable per a FFT i reducció del Learning Rate a 2e-5
+optimizer: adamw_torch
+lr_scheduler: cosine
+learning_rate: 0.00002
+
+bf16: auto
+tf32: true
+
+gradient_checkpointing: true
+resume_from_checkpoint:
+logging_steps: 1
+attn_implementation: flash_attention_2
+
+loss_watchdog_threshold: 5.0
+loss_watchdog_patience: 3
+
+warmup_ratio: 0.1
+evals_per_epoch: 4
+saves_per_epoch: 1
+weight_decay: 0.0
+special_tokens:
+  pad_token: "<|end_of_text|>"
+
+# save_first_step: true  # descomenta això si vols validar que desar els checkpoints funciona correctament
+```
+
+
