@@ -255,6 +255,7 @@ We will now perform a full finetuning, creating a full-1b.yml with the changes. 
 
 ```
 base_model: NousResearch/Llama-3.2-1B
+is_llama_derived_model: true
 # Automatically upload checkpoint and final model to HF
 # hub_model_id: username/custom_model_name
 
@@ -265,8 +266,8 @@ datasets:
 val_set_size: 0.1
 output_dir: ./outputs/full-fft-out
 
-# Configurat com a Full Fine-Tuning (sense adaptadors)
-adapter: full
+# Deixant adapter buit s'activa el Full Fine-Tuning nativament
+adapter:
 
 sequence_len: 2048
 sample_packing: true
@@ -282,7 +283,6 @@ gradient_accumulation_steps: 2
 micro_batch_size: 2
 num_epochs: 1
 
-# Optimitzador de 32 bits estable per a FFT i reducció del Learning Rate a 2e-5
 optimizer: adamw_torch
 lr_scheduler: cosine
 learning_rate: 0.00002
@@ -304,8 +304,6 @@ saves_per_epoch: 1
 weight_decay: 0.0
 special_tokens:
   pad_token: "<|end_of_text|>"
-
-# save_first_step: true  # descomenta això si vols validar que desar els checkpoints funciona correctament
 ```
 
 
