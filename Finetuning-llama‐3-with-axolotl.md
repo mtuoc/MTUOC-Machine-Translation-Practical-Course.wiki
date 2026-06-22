@@ -254,3 +254,8 @@ weight_decay: 0.0
 special_tokens:
   pad_token: "<|end_of_text|>"
 ```
+
+In a full fine-tuning, we don't need to merge the weights, as all the weights are fine-tuned. The final model will be at:
+
+`output_dir: ./outputs/full-fft-out`
+
