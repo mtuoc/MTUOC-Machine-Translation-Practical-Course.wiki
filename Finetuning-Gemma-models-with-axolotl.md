@@ -66,7 +66,11 @@ We will use the Gemma4 family in this tutorial because is the newer version in t
 
 Although axolotl allows for the automatic downloading of models and datasets, in this tutorial we will download both the models and datasets locally.
 
-To get Gemma4 12B it we can write:
+To get Gemma4 12B we can write:
+
+`git clone https://huggingface.co/google/gemma-4-12B`
+
+To get Gemma4 12B it (the instructed finetunded) we can write:
 
 `git clone https://huggingface.co/google/gemma-4-12B-it`
 
