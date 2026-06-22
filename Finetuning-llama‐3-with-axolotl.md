@@ -79,7 +79,7 @@ This is the explanation of the whole configuration file:
 
 ---
 
-## 1. Model and Dataset Selection
+**1. Model and Dataset Selection**
 
 * **`base_model: NousResearch/Llama-3.2-1B`**: Specifies the core, pre-trained model you are starting with. In this case, it's a lightweight, efficient 1-billion-parameter version of Llama 3.2.
 * **`datasets`**: Defines the training data.
@@ -88,16 +88,12 @@ This is the explanation of the whole configuration file:
 * **`val_set_size: 0.1`**: Reserves 10% of the dataset for validation to monitor performance and check for overfitting, while 90% is used for training.
 * **`output_dir: ./outputs/lora-out`**: The directory where training checkpoints and the final trained adapter weights will be saved.
 
----
-
-## 2. Efficiency and Context Window
+**2. Efficiency and Context Window**
 
 * **`sequence_len: 2048`**: The maximum context window (token length) for the model during training.
 * **`sample_packing: true` & `eval_sample_packing: true`**: A crucial efficiency feature. Instead of padding shorter sequences with useless pad tokens to reach the 2048 length, it packs multiple short examples into a single 2048-token chunk. This drastically speeds up training.
 
----
-
-## 3. LoRA (Low-Rank Adaptation) Hyperparameters
+**3. LoRA (Low-Rank Adaptation) Hyperparameters**
 
 Instead of training all billions of parameters, LoRA freezes the base model and injects small, trainable rank decomposition matrices.
 
@@ -107,9 +103,7 @@ Instead of training all billions of parameters, LoRA freezes the base model and 
 * **`lora_dropout: 0.05`**: Applies a 5% dropout rate to prevent overfitting.
 * **`lora_target_modules`**: Specifies exactly which layers within the Transformer architecture will receive LoRA adapters. Targeting all linear layers (as done here with `q_proj`, `v_proj`, `gate_proj`, etc.) generally yields the best performance.
 
----
-
-## 4. Training Hyperparameters & Optimizer
+**4. Training Hyperparameters & Optimizer**
 
 * **`gradient_accumulation_steps: 2`** & **`micro_batch_size: 2`**: Controls the effective batch size. Each GPU processes 2 samples at a time (`micro_batch_size`), and gradients are accumulated over 2 steps before updating weights. This simulates a larger batch size of 4 ($2 \times 2$) to stabilize training without running out of VRAM.
 * **`num_epochs: 1`**: The model will train through the entire dataset exactly once.
@@ -118,17 +112,13 @@ Instead of training all billions of parameters, LoRA freezes the base model and 
 * **`lr_scheduler: cosine`**: Decreases the learning rate over time following a cosine curve, allowing for precise convergence at the end of training.
 * **`warmup_ratio: 0.1`**: Spends the first 10% of training gradually ramping up the learning rate from 0 to the peak value to prevent destabilization early on.
 
----
-
-## 5. Hardware Optimization & Memory Management
+**5. Hardware Optimization & Memory Management**
 
 * **`bf16: auto`**: Enables Bfloat16 precision if your hardware (like an NVIDIA Ampere or newer GPU) supports it. This cuts memory use in half compared to FP32 while maintaining numerical stability.
 * **`gradient_checkpointing: true`**: Saves massive amounts of VRAM by discarding intermediate activations during the forward pass and recomputing them during the backward pass.
 * **`attn_implementation: flash_attention_2`**: Utilizes FlashAttention-2, a highly optimized GPU kernel that speeds up attention computation and lowers memory overhead.
 
----
-
-## 6. Logging, Evaluation, and Safety
+**6. Logging, Evaluation, and Safety**
 
 * **`logging_steps: 1`**: Logs training metrics (like loss) to the console after every single step.
 * **`evals_per_epoch: 4`**: Evaluates the model on the validation set 4 times throughout the epoch to check progress.
@@ -136,17 +126,20 @@ Instead of training all billions of parameters, LoRA freezes the base model and 
 * **`loss_watchdog_threshold: 5.0`** & **`loss_watchdog_patience: 3`**: A safety net. If the training loss suddenly spikes or explodes above 5.0 for 3 consecutive steps, Axolotl will automatically abort the training to save you compute time and money.
 * **`special_tokens`**: Maps the padding token to the existing `<|end_of_text|>` token, ensuring Llama 3.2 handles sequence boundaries correctly.
 
+---
 
-Regarding the datase, the path configuration refers to an online repository hosted on the **Hugging Face Hub**. 
+Regarding the dataset, the path configuration refers to an online repository hosted on the **Hugging Face Hub**. 
 
 Specifically, you can find it at the following URL:
 `https://huggingface.co/datasets/teknium/GPT4-LLM-Cleaned`
 
-### How does Axolotl find it?
+How does Axolotl find it?
+
 When you run the training script, Axolotl automatically connects to the Hugging Face API, searches for the user/organization `teknium` and the repository name `GPT4-LLM-Cleaned`, downloads the dataset files to your local cache directory (usually `~/.cache/huggingface/datasets`), and then processes it using the `alpaca` formatting structure.
 
-### Can I change it to a local file?
-Yes! If you want to use a local dataset instead of fetching it from Hugging Face, you can download a `.json` or `.jsonl` file and change the path to point to your local machine:
+Can I change it to a local file?
+
+es! If you want to use a local dataset instead of fetching it from Hugging Face, you can download a `.json` or `.jsonl` file and change the path to point to your local machine:
 
 ```yaml
 datasets:
@@ -214,8 +207,6 @@ We will now perform a full finetuning, creating a full-1b.yml with the changes. 
 ```
 base_model: NousResearch/Llama-3.2-1B
 is_llama_derived_model: true
-# Automatically upload checkpoint and final model to HF
-# hub_model_id: username/custom_model_name
 
 datasets:
   - path: teknium/GPT4-LLM-Cleaned
@@ -224,7 +215,7 @@ datasets:
 val_set_size: 0.1
 output_dir: ./outputs/full-fft-out
 
-# Deixant adapter buit s'activa el Full Fine-Tuning nativament
+# Leaving adapter empty the full fine-tuning will be activated
 adapter:
 
 sequence_len: 2048
