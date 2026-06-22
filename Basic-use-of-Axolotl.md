@@ -1,12 +1,14 @@
 ## 1. Introduction
 
-In this tutorial we will follow some examples of the [Axolotl tutorial](https://docs.axolotl.ai/docs/getting-started.html), making som modifications and extensions. Before starting, we will remind some useful docker instructions and examples.
+In this tutorial we will follow some examples of the [Axolotl tutorial](https://docs.axolotl.ai/docs/getting-started.html), making some modifications and extensions. Before starting, we will remind some useful docker instructions and examples.
 
 We will assume the following working directory, change this to adapt to your directories.
 
-/scratch/aoliverg/provesaxolotl
-/home/user/axolotltutorial
+`/scratch/aoliverg/axolotltutorial`
 
+To learn more about LLMs and finetuning techniques we recommend the reading of the following technical report:
+
+Venkatesh Balavadhani Parthasarathy, Ahtsham Zafar, Aafaq Khan, Arsalan Shahid. (2024) [The Ultimate Guide to Fine-Tuning LLMs from Basics to Breakthroughs: An Exhaustive Review of Technologies, Research, Best Practices, Applied Research Challenges and Opportunities](https://arxiv.org/abs/2408.13296)
 
 ## 2. Using axolotl in docker
 
@@ -16,14 +18,11 @@ We will assume the following working directory, change this to adapt to your dir
 docker run --gpus all --rm -it --ipc=host --shm-size=32gb --ulimit memlock=-1 --ulimit stack=67108864 -v /home/user/axolotltutorial:/data -w /data axolotlai/axolotl:main-latest bash
 ```
 
-
-
-
-## 3. Following some of the basic examples of the tutorila
+## 3. Following some of the basic examples of the tutorial
 
 ### 3.1. Downloading all the examples 
 
-To download all the examples of the tutoria, run inside the docker interactive session:
+To download all the examples of the tutorial, run inside the docker interactive session:
 
 ```
 axolotl fetch examples
@@ -42,9 +41,9 @@ Now we can do some inference to the fine-tuned model. In the docker interactive 
 CUDA_VISIBLE_DEVICES="0" python -m axolotl.cli.inference lora-1b.yml --interactive --base_model="./outputs/lora-out/merged"
 ```
 
-Please note that as the whole model fits in one single GPU, we set CUDA_VISIBLE_DEVICES="0", otherwise axolotl will try to accommodate the model in all the available GPUs and this will lead to errors.
+Please note that as the whole model fits in one single GPU, we set `CUDA_VISIBLE_DEVICES="0"`, otherwise axolotl will try to accommodate the model in all the available GPUs and this will lead to errors.
 
-Now we get an interactive sessions where we can ask questions to the finetuned model:
+Now we get an interactive sessions where we can ask questions to the fine-tuned model:
 
 ```
 ================================================================================
@@ -107,9 +106,9 @@ Now, to exit the docker:
 * `Ctrl + D`
 
 
-### 3.5. Running the finetuning outside docker:
+### 3.5. Running the fine-tuning process outside docker:
 
-To do so, write:ç
+To do so, write:
 
 ```
 docker run -d --gpus all --rm \
@@ -118,7 +117,7 @@ docker run -d --gpus all --rm \
     --shm-size=32gb \
     --ulimit memlock=-1 \
     --ulimit stack=67108864 \
-    -v /scratch/aoliverg/provesaxolotl:/data \
+    -v /scratch/aoliverg/axolotltutorial:/data \
     -w /data \
     axolotlai/axolotl:main-latest \
     accelerate launch -m axolotl.cli.train examples/llama-3/lora-1b.yml
@@ -153,7 +152,7 @@ docker run --gpus all --rm \
     --shm-size=32gb \
     --ulimit memlock=-1 \
     --ulimit stack=67108864 \
-    -v /scratch/aoliverg/provesaxolotl:/data \
+    -v /scratch/aoliverg/axolotltutorial:/data \
     -w /data \
     axolotlai/axolotl:main-latest \
     accelerate launch -m axolotl.cli.train examples/llama-3/lora-1b.yml
@@ -161,36 +160,17 @@ docker run --gpus all --rm \
 
 ### 3.7 Logging the GPU consumption
 
-```
-cat traineole.sh 
-#!/bin/bash
-# --- CONFIGURACIÓ DE SLURM ---
-#SBATCH --job-name=Eole_cat-eng_24_6_3GPU
-#SBATCH --nodes=1
-#SBATCH --gres=gpu:3              # 2 GPUs de 96GB
-#SBATCH --cpus-per-task=16         # CPUs per gestionar el paral·lelisme
-#SBATCH --mem=128G                 # RAM de sistema suficient
-#SBATCH --output=eole_%j.log
-#SBATCH --error=eole_%j.err
+When performing experiments it is useful to create a log file of the GPU consumption. This will allow us to report on the energy consumption. This is an information that is frequently required in scientific papers.
 
-# Netegem processos en segon pla en acabar
+To get the log we can add the following lines before `docker run...`:
+
+```
+# To clean up the processes when the main process terminates.
 trap 'kill $(jobs -p) 2>/dev/null' EXIT INT TERM
 
-cd "$SLURM_SUBMIT_DIR"
-source /scratch/aoliverg/envs/enveole/bin/activate
-
-# --- 1. MONITORATGE GPU ---
+# Monitoring GPU usage in a csv file
 nvidia-smi --query-gpu=timestamp,index,name,power.draw,utilization.gpu,memory.used --format=csv,nounits -l 1 > GPU_consum_${SLURM_JOB_ID}.csv 2>&1 &
-
-# --- 2. EXECUTAR ENTRENAMENT ---
-export TORCH_NCCL_TIMEOUT=3600
-
-echo "Iniciant l'entrenament d'Eole: $(date)"
-echo "Ruta de guardat: checkpoints/"
-echo "Checkpoints mantinguts: 15"
-
-# Executem el train. Eole s'encarrega de tot.
-eole train -config configBIG246x3GPU.yaml
-
-echo "Entrenament finalitzat: $(date)"
 ```
+
+
+
