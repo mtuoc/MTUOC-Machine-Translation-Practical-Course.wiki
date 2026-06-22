@@ -60,3 +60,14 @@ If you want to learn more about the Gemma family, you can read:
 Gemma team. (2024) [Gemma: Open Models Based on Gemini Research and Technology](https://arxiv.org/abs/2403.08295v4)
 
 
+## 2. Getting Gemma4
+
+We will use the Gemma4 family in this tutorial because is the newer version in the time of writing and because its license, that allows free downloading without the need of HF tokens.
+
+Although axolotl allows for the automatic downloading of models and datasets, in this tutorial we will download both the models and datasets locally.
+
+To get Gemma4 12B it we can write:
+
+`git clone https://huggingface.co/google/gemma-4-12B-it`
+
+
