@@ -53,6 +53,8 @@ As we move forward into the technical implementation, keep these three key advan
 2. **Asymmetric Context Windows:** The jump to 128K and 256K context windows means you can feed entire code repositories, technical manuals, or hours of audio context directly into a model running on local hardware.
 3. **Agentic Capabilities:** Gemma has been heavily post-trained for native function calling, advanced logical reasoning, and structured data outputs, making it the perfect core engine for autonomous AI agents.
 
+---
+
 If you want to learn more about the Gemma family, you can read:
 
 Gemma team. (2024) [Gemma: Open Models Based on Gemini Research and Technology](https://arxiv.org/abs/2403.08295v4)
